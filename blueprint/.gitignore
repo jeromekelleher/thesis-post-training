@@ -1,0 +1,10 @@
+# Built output. Rebuild with `uv run tools/build_blueprint.py --build`.
+/web/
+/web.new/
+/web.old/
+/print/
+/print.new/
+/print.old/
+/lean_decls
+/src/web.paux
+__pycache__/

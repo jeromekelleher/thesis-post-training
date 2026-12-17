@@ -1,4 +1,13 @@
-"""Replay the pilot from pinned pre-declaration contexts. Uses only Python's stdlib."""
+"""Validate every published dataset, or replay the pilot alone with --pilot-only.
+
+The default checks all files and runs each batch's replay through corpus.py. The functions here
+check the pilot and supply proof checking to the batch tools. Uses only Python's stdlib.
+
+Trust: every proof replayed here comes from this repository's pinned history, which its author
+controls. Lean code can run programs while it elaborates, and the axiom audit reads an environment
+which that code produced. The checks therefore catch drift and mistakes in trusted records. They
+are no sandbox and give no verdict on code from an untrusted source.
+"""
 import argparse
 import tempfile
 from contextlib import contextmanager
@@ -6,6 +15,7 @@ import json
 import os
 import re
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 from pilot_baseline import verify_baseline
@@ -24,7 +34,7 @@ def pinned_environment(build):
         LEAN = work
         os.environ["LEAN_PATH"] = path
         try:
-            yield
+            yield work
         finally:
             LEAN = previous_dir
             if previous_path is None:
@@ -43,24 +53,29 @@ def context(record, revision):
     return prefix + record["statement"] + " := "
 
 
-def elaborate(code):
+def elaborate(code, timeout=120):
     return subprocess.run(
         ["lean", "-DautoImplicit=false", "-DwarningAsError=true", "--stdin"],
         cwd=LEAN, text=True, input=code, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        timeout=120,
+        timeout=timeout,
     )
 
 
-def check_proof(code, *declarations, warnings_as_errors=True):
+def check_proof(code, *declarations, warnings_as_errors=True, options=None, timeout=120):
     # Candidate diagnostics are returned for tactic replay but never authorize an axiom.
+    # `code` must be trusted, see the module docstring.
+    # Project options may change elaboration, but not the treatment of warnings such as `sorry`.
+    options = {"autoImplicit": False} if options is None else {
+        name: value for name, value in options.items() if name.removeprefix("weak.") != "warningAsError"}
+    options["warningAsError"] = warnings_as_errors
+    flags = [f"-D{name}={str(value).lower() if isinstance(value, bool) else value}"
+             for name, value in options.items()]
     with tempfile.TemporaryDirectory(prefix="lean-proof-") as work:
         source = Path(work) / "Submission.lean"
         source.write_text(code)
-        warning_flag = "-DwarningAsError=" + str(warnings_as_errors).lower()
-        result = subprocess.run(["lean", "-DautoImplicit=false", warning_flag,
-                                 "-R", work, "-o", source.with_suffix(".olean"), source],
+        result = subprocess.run(["lean", *flags, "-R", work, "-o", source.with_suffix(".olean"), source],
                                 cwd=LEAN, text=True, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, timeout=120)
+                                stderr=subprocess.STDOUT, timeout=timeout)
         check(result.returncode == 0, result.stdout)
         for name in declarations:
             check(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*\??", name) is not None, "invalid declaration")
@@ -108,7 +123,8 @@ def rejection_reason(prompt, candidate, declaration, strict_diagnostic):
 
 
 def records(path):
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    # JSON strings may contain Unicode line separators, which splitlines() would break.
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
 
 
 def replay(record, base):
@@ -168,16 +184,23 @@ def validate(inv):
     attempts = records(ROOT / "datasets/evaluation/fresh_attempts.jsonl")
     check(len(attempts) == len(families) == len({by_id[a["record_id"]]["family"] for a in attempts}),
           "expected one fresh attempt per family")
-    validate_attempts(attempts, by_id, inv, original=True)
+    fresh = validate_attempts(attempts, by_id, inv, original=True)
     machine = records(ROOT / "datasets/evaluation/machine_attempt.jsonl")
     check(len(machine) == 1 and machine[0]["record_id"] == "ruleasc.block_writes", "missing machine attempt")
-    validate_attempts(machine, by_id, inv)
-    print(f"{len(data)} curated records replayed. Historical contexts: 1/1 definition-only, "
-          "2/2 lemma composition. See the separate machine-only result above.")
+    program = validate_attempts(machine, by_id, inv)
+    print(f"{len(data)} curated records replayed. Tool-free attempts: {summary(fresh)} on the original prompts, "
+          f"{summary(program)} on the definition-only program task.")
+
+
+def summary(outcomes):
+    """Describe replayed outcomes. A provider error is neither a success nor a rejection."""
+    text = f"{outcomes['accepted']} of {outcomes['accepted'] + outcomes['rejected']} accepted"
+    return text + (f" with {outcomes['provider error']} provider errors" if outcomes["provider error"] else "")
 
 
 def validate_attempts(attempts, by_id, inv, original=False):
-    families = {row["id"]: row for row in inv["results"]}
+    """Replay each attempt, compare it with its recorded outcome and return the number of each outcome."""
+    families, outcomes = {row["id"]: row for row in inv["results"]}, Counter()
     for a in attempts:
         prompt = a["prompt_context"]
         if a["record_id"] == "ruleasc.block_writes":
@@ -196,26 +219,36 @@ def validate_attempts(attempts, by_id, inv, original=False):
         check(a.get("prompt_sha256", sha(prompt)) == sha(prompt), "attempt hash drift")
         if a.get("provider_error"):
             check(a["accepted"] is False and a["diagnostic"] == "provider error", "provider outcome drift")
+            outcomes["provider error"] += 1
+            print(f"{a['record_id']}: provider error", flush=True)
             continue
         accepted, diagnostic = classify(prompt, a["candidate"], name)
         check(accepted == a["accepted"] and diagnostic == a.get("diagnostic", ""), diagnostic or "outcome drift")
         if "rejection" in a:
             check(not accepted and rejection_reason(prompt, a["candidate"], name, diagnostic) == a["rejection"],
                   "recorded rejection reason changed")
-        print(f"{a['record_id']}: {'accepted' if accepted else 'rejected'}", flush=True)
+        outcome = "accepted" if accepted else "rejected"
+        outcomes[outcome] += 1
+        print(f"{a['record_id']}: {outcome}", flush=True)
+    return outcomes
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--attempts", type=Path, help="classify and verify a collection of newly captured attempts")
+    parser.add_argument("--attempts", type=Path, help="classify and verify newly captured attempts. This runs their "
+                        "Lean code with your permissions, so read it first")
     parser.add_argument("--check-current", action="store_true",
                         help="only compare the current definitions and signatures with the review baseline")
+    parser.add_argument("--pilot-only", action="store_true", help="replay only the historical pilot records")
     args = parser.parse_args()
     inv = json.loads(INVENTORY.read_text())
     if args.check_current:
         verify_baseline(inv)
         print("Current named declarations match the proposed definition-review baseline.")
         return
+    if not args.attempts and not args.pilot_only:
+        from corpus import validate as validate_corpus
+        raise SystemExit(validate_corpus())
     with pinned_environment(historical_build(inv)):
         if args.attempts:
             data = {r["id"]: r for path in (ROOT / "datasets").glob("*/pilot.jsonl") for r in records(path)}

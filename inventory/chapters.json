@@ -28,8 +28,11 @@
       ],
       "tier": "easy",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.IRC.isIRC_iff_composition"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "def-interpart-restriction",
@@ -129,8 +132,11 @@
       ],
       "tier": "easy",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.IRC.feasible_forward"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "through_proof": 305
     },
     {
@@ -144,8 +150,11 @@
       ],
       "tier": "easy",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.IRC.feasible_backward"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "through_proof": 323
     },
     {
@@ -208,8 +217,19 @@
         "eqn-inequalities",
         "the-feasible-initial-parts"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.unrestricted_iff",
+        "Thesis.Examples.unrestrictedEquiv_blocks",
+        "Thesis.Examples.unrestricted_count",
+        "Thesis.Examples.unrestrictedEquiv",
+        "Thesis.Examples.unrestricted_feasible"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "example/unrestricted-partitions",
@@ -226,8 +246,20 @@
         "eqn-inequalities",
         "the-feasible-initial-parts"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.partitions_iff",
+        "Thesis.Examples.partitions_five",
+        "Thesis.Examples.partitionsEquiv",
+        "Thesis.Examples.partitions_feasible",
+        "Thesis.Examples.partitionsEquiv_parts",
+        "Thesis.Examples.partitionsEquiv_symm_val"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "example/distinct-parts",
@@ -243,8 +275,19 @@
         "eqn-inequalities",
         "the-feasible-initial-parts"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.distinct_iff",
+        "Thesis.Examples.distinct_eight",
+        "Thesis.Examples.distinctEquiv",
+        "Thesis.Examples.distinct_feasible",
+        "Thesis.Examples.distinctEquiv_parts"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "example/rogers-ramanujan",
@@ -259,8 +302,19 @@
       "candidate_refs": [
         "the-feasible-initial-parts"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_iff",
+        "Thesis.Examples.rogersRamanujan_twelve",
+        "Thesis.Examples.rogersRamanujanEquiv",
+        "Thesis.Examples.rogersRamanujan_feasible_twelve",
+        "Thesis.Examples.rogersRamanujanEquiv_parts"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "example/gollnitz-gordon",
@@ -275,8 +329,20 @@
       "candidate_refs": [
         "the-feasible-initial-parts"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.gollnitzGordon_iff",
+        "Thesis.Examples.gollnitzGordon_printed_feasibility",
+        "Thesis.Examples.gollnitzGordon_thirteen",
+        "Thesis.Examples.gollnitzGordonEquiv",
+        "Thesis.Examples.gollnitzGordon_feasible",
+        "Thesis.Examples.gollnitzGordonEquiv_parts"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "example/schur",
@@ -289,8 +355,19 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.schur_iff",
+        "Thesis.Examples.schur_feasible",
+        "Thesis.Examples.schurEquiv",
+        "Thesis.Examples.schur_nondecreasing",
+        "Thesis.Examples.schurEquiv_parts"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "example/gollnitz",
@@ -303,8 +380,21 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.gollnitz_iff",
+        "Thesis.Examples.gollnitz_twelve",
+        "Thesis.Examples.gollnitzEquiv",
+        "Thesis.Examples.gollnitz_feasible",
+        "Thesis.Examples.gollnitzEquiv_parts",
+        "Thesis.Examples.gollnitz_gap_only_partition",
+        "Thesis.Examples.gollnitz_no_initial_bound"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "lem-conditional-restriction-functions-nondecreasing",
@@ -320,8 +410,11 @@
         "eqn-conditional-restrictions-one-case",
         "eqn-conditional-restrictions-three-cases"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.IRC.conditional_nondecreasing"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "through_proof": 720
     },
     {
@@ -338,8 +431,28 @@
         "eqn-minimum-real-quotient",
         "the-feasible-initial-parts"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.strictRatio_iff",
+        "Thesis.Examples.printedRatio_represents_iff",
+        "Thesis.Examples.three_halves_witness",
+        "Thesis.Examples.golden_sixteen",
+        "Thesis.Examples.multiple_iff",
+        "Thesis.Examples.strictRatioEquiv",
+        "Thesis.Examples.multipleEquiv",
+        "Thesis.Examples.printedRatio_eriksson",
+        "Thesis.Examples.golden_feasible_sixteen",
+        "Thesis.Examples.printedRatio_nondecreasing",
+        "Thesis.Examples.printedRatio_class_iff",
+        "Thesis.Examples.printed_golden_sixteen",
+        "Thesis.Examples.strictRatioEquiv_parts",
+        "Thesis.Examples.multipleEquiv_parts"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts",
+        "def-sirc"
+      ]
     },
     {
       "id": "the-nirc-sum",
@@ -410,8 +523,12 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.Tabulate.exact_cost",
+        "Thesis.Tabulate.quadratic_bound"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "inspected_source_dependencies": [
         "alg-tabulate"
       ]
@@ -450,8 +567,20 @@
       ],
       "tier": "stretch",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.distinct_row"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "example/distinct-parts",
+        "def-nirc"
+      ],
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/rogers-ramanujan-1",
@@ -464,8 +593,23 @@
       ],
       "tier": "stretch",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_first_at",
+        "Thesis.Examples.rogersRamanujan_first_row_iff",
+        "Thesis.Examples.rogersRamanujan_first",
+        "Thesis.Examples.rogersRamanujan_first_row"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "example/rogers-ramanujan",
+        "def-nirc"
+      ],
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/rogers-ramanujan-2",
@@ -478,9 +622,24 @@
       ],
       "tier": "stretch",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
-      "restriction_from": "tab-enumerative-dualities/rogers-ramanujan-1"
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_second_at",
+        "Thesis.Examples.rogersRamanujan_second_row_iff",
+        "Thesis.Examples.rogersRamanujan_second",
+        "Thesis.Examples.rogersRamanujan_second_row"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "example/rogers-ramanujan",
+        "def-nirc"
+      ],
+      "restriction_from": "tab-enumerative-dualities/rogers-ramanujan-1",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/even-no-repeat",
@@ -494,7 +653,12 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed"
+      "status": "finite check",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/odd-no-repeat",
@@ -508,7 +672,12 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed"
+      "status": "finite check",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/gollnitz-gordon-1",
@@ -522,7 +691,12 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed"
+      "status": "finite check",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/gollnitz-gordon-2",
@@ -536,8 +710,13 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed",
-      "restriction_from": "tab-enumerative-dualities/gollnitz-gordon-1"
+      "status": "finite check",
+      "restriction_from": "tab-enumerative-dualities/gollnitz-gordon-1",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/gollnitz-1",
@@ -551,7 +730,12 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed"
+      "status": "finite check",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/gollnitz-2",
@@ -565,8 +749,13 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed",
-      "restriction_from": "tab-enumerative-dualities/gollnitz-1"
+      "status": "finite check",
+      "restriction_from": "tab-enumerative-dualities/gollnitz-1",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/schur-1",
@@ -580,7 +769,12 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed"
+      "status": "finite check",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/schur-2",
@@ -594,8 +788,13 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [],
-      "status": "indexed",
-      "restriction_from": "tab-enumerative-dualities/schur-1"
+      "status": "finite check",
+      "restriction_from": "tab-enumerative-dualities/schur-1",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 25,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/alladi",
@@ -609,11 +808,18 @@
       "tier": "stretch",
       "candidate_refs": [],
       "declarations": [
-        "Thesis.Alladi.repaired_count"
+        "Thesis.Alladi.repaired_count",
+        "Thesis.Examples.alladi_lhs",
+        "Thesis.Examples.alladi_row_at"
       ],
       "status": "partial",
-      "statement_review": "author approved",
-      "coverage": "count-expression repair only"
+      "statement_review": "partially approved",
+      "coverage": "count-expression repair only",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 45,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "tab-enumerative-dualities/gollnitz-big",
@@ -626,8 +832,23 @@
       ],
       "tier": "stretch",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Examples.gollnitz_lhs",
+        "Thesis.Examples.gollnitz_row_iff",
+        "Thesis.Examples.gollnitz_twelve_counts"
+      ],
+      "status": "partial",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "example/gollnitz",
+        "def-nirc"
+      ],
+      "coverage": "The signed exclusion count and reduction to the published identity are proved. The universal congruence equality is a stretch target.",
+      "bounded_evaluation": {
+        "first_n": 1,
+        "last_n": 45,
+        "records": "datasets/identity-table/evaluations.jsonl"
+      }
     },
     {
       "id": "def-lexicographic-order",
@@ -703,8 +924,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.IRC.generates_iff_counts"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "the-contiguity-of-feasible-initial-parts",
@@ -717,8 +941,14 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.IRC.contiguity"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-feasible-initial-parts"
+      ],
       "through_proof": 215
     },
     {
@@ -735,8 +965,15 @@
         "the-contiguity-of-feasible-initial-parts",
         "the-feasible-initial-parts"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.IRC.only_singleton"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-contiguity-of-feasible-initial-parts",
+        "the-feasible-initial-parts"
+      ],
       "through_proof": 230
     },
     {
@@ -1026,8 +1263,14 @@
         "alg-rule-gen-visit",
         "the-alg-rule-gen-correctness"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleGen.decrements_exact"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-alg-rule-gen-correctness"
+      ]
     },
     {
       "id": "lem-freq-alg-rule-gen-k=k+1",
@@ -1045,8 +1288,14 @@
         "alg-rule-gen-k=k-1",
         "lem-freq-alg-rule-gen-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleGen.increments_exact"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-rule-gen-k=k-1"
+      ]
     },
     {
       "id": "the-trs-alg-rule-gen",
@@ -1064,8 +1313,14 @@
         "alg-rule-gen-y=ak-1",
         "lem-freq-alg-rule-gen-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleGen.reads_exact"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-rule-gen-k=k-1"
+      ]
     },
     {
       "id": "the-tws-alg-rule-gen",
@@ -1084,8 +1339,15 @@
         "lem-freq-alg-rule-gen-k=k+1",
         "lem-freq-alg-rule-gen-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleGen.writes_exact"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-rule-gen-k=k-1",
+        "lem-freq-alg-rule-gen-k=k+1"
+      ]
     },
     {
       "id": "def-terminal-compositions",
@@ -1098,8 +1360,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Terminal.mem_terminals_iff"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "def-nonterminal-compositions",
@@ -1112,8 +1377,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.Terminal.mem_nonterminals_iff"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "lem-nonterminal-lexmin-two-parts",
@@ -1128,8 +1396,11 @@
       "candidate_refs": [
         "the-lexmin"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.Terminal.lexmin_two_parts"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "through_proof": 1354
     },
     {
@@ -1147,8 +1418,16 @@
         "the-lexmin",
         "the-lexsucc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.Terminal.nonterminal_lexsucc"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-lexsucc",
+        "lem-nonterminal-lexmin-two-parts",
+        "def-nonterminal-compositions"
+      ],
       "through_proof": 1407
     },
     {
@@ -1164,8 +1443,15 @@
       "candidate_refs": [
         "eqn-nirc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.Terminal.T_recurrence"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "def-terminal-compositions",
+        "the-sirc-bijection"
+      ],
       "through_proof": 1464
     },
     {
@@ -1179,8 +1465,14 @@
       ],
       "tier": "hard",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.LexMinPrime.run_exact"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-lexmin"
+      ]
     },
     {
       "id": "the-alg-lexmin'-correctness",
@@ -1202,8 +1494,15 @@
         "eqn-lexmin",
         "lem-nonterminal-lexmin-two-parts"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.LexMinPrime.correct"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-lexmin'",
+        "the-lexmin"
+      ],
       "through_proof": 1646
     },
     {
@@ -1222,8 +1521,16 @@
         "alg-lexmin'-return-if",
         "alg-lexmin'-s(x)<=y"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.LexMinPrime.return_line"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-lexmin'",
+        "def-terminal-compositions",
+        "def-nonterminal-compositions"
+      ],
       "through_proof": 1679
     },
     {
@@ -1237,8 +1544,15 @@
       ],
       "tier": "hard",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelGen.run_exact"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-lexmin'",
+        "the-nonterminal-lexsucc"
+      ]
     },
     {
       "id": "the-alg-accel-gen-correctness",
@@ -1262,8 +1576,17 @@
         "the-alg-lexmin'-correctness",
         "the-nonterminal-lexsucc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.AccelGen.correct"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-gen",
+        "the-nonterminal-lexsucc",
+        "the-lexsucc",
+        "lem-lexmin-terminal-nonterminal"
+      ],
       "through_proof": 1807
     },
     {
@@ -1283,8 +1606,15 @@
         "alg-lexmin'",
         "lem-lexmin-terminal-nonterminal"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelGen.freq_visit_nonterminal"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-alg-accel-gen-correctness",
+        "def-nonterminal-compositions"
+      ]
     },
     {
       "id": "lem-freq-alg-accel-gen-k=k-1",
@@ -1304,8 +1634,15 @@
         "lem-freq-alg-accel-gen-visit-v",
         "the-alg-accel-gen-correctness"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelGen.freq_decrement"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-accel-gen-visit-v",
+        "the-alg-accel-gen-correctness"
+      ]
     },
     {
       "id": "lem-freq-alg-accel-gen-k=k+1",
@@ -1323,8 +1660,14 @@
         "alg-accel-gen-k=k-1",
         "lem-freq-alg-accel-gen-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelGen.freq_increment"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-accel-gen-k=k-1"
+      ]
     },
     {
       "id": "the-trs-alg-accel-gen",
@@ -1342,8 +1685,14 @@
         "alg-accel-gen-y=ak-1",
         "lem-freq-alg-accel-gen-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelGen.total_reads"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-accel-gen-k=k-1"
+      ]
     },
     {
       "id": "the-tws-alg-accel-gen",
@@ -1365,8 +1714,16 @@
         "lem-freq-alg-accel-gen-k=k-1",
         "lem-freq-alg-accel-gen-visit-v"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelGen.total_writes"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-accel-gen-visit-v",
+        "lem-freq-alg-accel-gen-k=k+1",
+        "lem-freq-alg-accel-gen-k=k-1"
+      ]
     },
     {
       "id": "def-ascending-composition",
@@ -1379,8 +1736,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.isAscending_iff_isIRC"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "def-ascending-composition-functions",
@@ -1393,8 +1753,12 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.AFrom_eq_C",
+        "Thesis.PartitionTheory.A_eq_partitionCount"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "def-descending-composition",
@@ -1407,8 +1771,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.isDescending_reverse"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "def-descending-composition-functions",
@@ -1421,8 +1788,12 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.DFirst_eq_card",
+        "Thesis.PartitionTheory.D_eq_sum"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "alg-rec-asc",
@@ -1435,8 +1806,15 @@
       ],
       "tier": "hard",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RecAsc.correct",
+        "Thesis.RecAsc.agrees_with_recGen"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rec-gen"
+      ]
     },
     {
       "id": "the-ti-alg-rec-asc",
@@ -1452,8 +1830,15 @@
         "alg-rec-asc",
         "the-rec-gen-correctness"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.RecAsc.total_invocations",
+        "Thesis.RecAsc.first_part_matters"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rec-asc"
+      ],
       "through_proof": 346
     },
     {
@@ -1469,8 +1854,14 @@
       "candidate_refs": [
         "the-ti-alg-rec-asc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.RecAsc.average_invocations"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rec-asc"
+      ],
       "through_proof": 368
     },
     {
@@ -1487,8 +1878,14 @@
         "alg-rec-asc",
         "cor-ai-alg-rec-asc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.RecAsc.constant_amortised"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rec-asc"
+      ],
       "through_proof": 387
     },
     {
@@ -1502,8 +1899,18 @@
       ],
       "tier": "hard",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RecDesc.repaired_exact",
+        "Thesis.RecDesc.repaired_correct",
+        "Thesis.RecDesc.printed_visits_wrong",
+        "Thesis.RecDesc.repaired_singleton",
+        "Thesis.RecDesc.root_omission_writes"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "def-descending-composition-functions"
+      ]
     },
     {
       "id": "lem-ti-alg-rec-desc-ndcf",
@@ -1522,8 +1929,16 @@
         "eqn-shitfuck-donkey-cunt",
         "eqn-tip-alg-rec-desc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.RecDesc.invocations_eq_ndcf",
+        "Thesis.RecDesc.run_invocations"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rec-desc",
+        "def-descending-composition-functions"
+      ],
       "through_proof": 678
     },
     {
@@ -1539,8 +1954,16 @@
       "candidate_refs": [
         "lem-ti-alg-rec-desc-ndcf"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.RecDesc.total_invocations",
+        "Thesis.RecDesc.total_invocations_one",
+        "Thesis.RecDesc.root_omission_calls"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-ti-alg-rec-desc-ndcf"
+      ],
       "through_proof": 709
     },
     {
@@ -1557,8 +1980,15 @@
         "alg-rec-desc",
         "the-ti-alg-rec-desc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.RecDesc.constant_amortised"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-ti-alg-rec-desc",
+        "partition-count-increasing"
+      ],
       "through_proof": 758
     },
     {
@@ -1572,8 +2002,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.partitionCount_lt"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "cor-ai-alg-rec-desc",
@@ -1589,9 +2022,16 @@
         "cor-alg-rec-desc-cat",
         "the-ti-alg-rec-desc"
       ],
-      "declarations": [],
-      "status": "indexed",
-      "through_proof": 785
+      "declarations": [
+        "Thesis.RecDesc.average_invocations"
+      ],
+      "status": "partial",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-ti-alg-rec-desc"
+      ],
+      "through_proof": 785,
+      "coverage": "The exact ratio and strict bound are proved. The asymptotic error term is outside the scope in PLAN.md."
     },
     {
       "id": "def-lexminA",
@@ -1604,8 +2044,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.isMinimum_iff"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "def-lexsuccA",
@@ -1618,8 +2061,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.isSuccessor_iff"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "lem-lexminA",
@@ -1634,8 +2080,15 @@
       "candidate_refs": [
         "eqn-rec-lexminA"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.minimum_eq_lexMinA"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-lexmin",
+        "def-lexminA"
+      ],
       "through_proof": 1065
     },
     {
@@ -1652,8 +2105,15 @@
         "lem-lexminA",
         "the-lexsucc"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.lexsuccA"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-lexsucc",
+        "lem-lexminA"
+      ],
       "through_proof": 1087
     },
     {
@@ -1780,8 +2240,16 @@
         "lem-freq-alg-rule-asc-k=k+1",
         "the-lexsuccA"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.ak_pn",
+        "Thesis.PartitionTheory.ak_pn_odd"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "lem-freq-alg-rule-asc-k=k+1",
+        "the-lexsuccA"
+      ],
       "through_proof": 1316
     },
     {
@@ -1795,8 +2263,15 @@
       ],
       "tier": "hard",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleDesc.correct",
+        "Thesis.RuleDesc.visits_by_line"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "def-descending-composition-functions"
+      ]
     },
     {
       "id": "lem-freq-alg-rule-desc-k=k-1",
@@ -1812,8 +2287,14 @@
         "alg-rule-desc",
         "alg-rule-desc-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleDesc.freq_decrement"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rule-desc"
+      ]
     },
     {
       "id": "total-ones",
@@ -1826,8 +2307,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.total_ones_printed"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed"
     },
     {
       "id": "lem-freq-alg-rule-desc-k=k+1",
@@ -1845,8 +2329,14 @@
         "alg-rule-desc-k=k-1",
         "lem-freq-alg-rule-desc-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleDesc.freq_increment"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rule-desc"
+      ]
     },
     {
       "id": "the-trs-alg-rule-desc",
@@ -1865,8 +2355,14 @@
         "alg-rule-desc-m=dq-o",
         "lem-freq-alg-rule-desc-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleDesc.total_reads"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rule-desc"
+      ]
     },
     {
       "id": "the-tws-alg-rule-desc",
@@ -1885,8 +2381,15 @@
         "alg-rule-desc-k=k+1",
         "lem-freq-alg-rule-desc-k=k+1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleDesc.total_writes",
+        "Thesis.RuleDesc.cost_equations"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rule-desc"
+      ]
     },
     {
       "id": "eqn-sum-pn-m-n'",
@@ -1899,8 +2402,18 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.RuleDescSum.sum_pn_m_n_rightmost",
+        "Thesis.RuleDescSum.transition",
+        "Thesis.RuleDescSum.run_inner_loop"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rule-desc",
+        "total-ones",
+        "lem-freq-alg-rule-desc-k=k+1"
+      ]
     },
     {
       "id": "def-terminal-ascending-compositions",
@@ -1913,8 +2426,15 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.isTerminal_iff"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "def-terminal-compositions",
+        "def-ascending-composition"
+      ]
     },
     {
       "id": "def-nonterminal-ascending-compositions",
@@ -1927,8 +2447,15 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.PartitionTheory.isNonterminal_iff"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "def-nonterminal-compositions",
+        "def-ascending-composition"
+      ]
     },
     {
       "id": "lem-mx-leq-n-implies-x-leq-n-over-m",
@@ -1941,8 +2468,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.mul_le_iff_le_div"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "through_proof": 2000
     },
     {
@@ -1959,8 +2489,15 @@
         "eqn-nirc-sum",
         "lem-mx-leq-n-implies-x-leq-n-over-m"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.nac_iter"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-nirc",
+        "def-ascending-composition-functions"
+      ],
       "through_proof": 2026
     },
     {
@@ -1978,8 +2515,15 @@
         "lem-mx-leq-n-implies-x-leq-n-over-m",
         "sec-girc-accelerated-algorithm-basic-principle"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.ntac_iter"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-ntirc",
+        "def-terminal-ascending-compositions"
+      ],
       "through_proof": 2067
     },
     {
@@ -1993,8 +2537,11 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.le_floor_sub_iff"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "through_proof": 2099
     },
     {
@@ -2013,8 +2560,11 @@
         "eqn-nac-iter",
         "lem-x-leq-floor-n--x-m"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.ascending_tail_ones"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
       "through_proof": 2152
     },
     {
@@ -2033,8 +2583,16 @@
         "lem-x-leq-floor-n--x-m",
         "mervin-muffly"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.ntac_sub"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-ntac-iter",
+        "the-nac-iter",
+        "lem-ascending-tail-ones"
+      ],
       "through_proof": 2211
     },
     {
@@ -2050,8 +2608,15 @@
       "candidate_refs": [
         "the-ntac"
       ],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.cor_ntac"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "the-ntac",
+        "def-ascending-composition-functions"
+      ],
       "through_proof": 2227
     },
     {
@@ -2065,8 +2630,15 @@
       ],
       "tier": "medium",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed",
+      "declarations": [
+        "Thesis.PartitionTheory.cor_nnac"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "cor-ntac",
+        "def-nonterminal-ascending-compositions"
+      ],
       "through_proof": 2237
     },
     {
@@ -2080,8 +2652,16 @@
       ],
       "tier": "hard",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelAsc.correct",
+        "Thesis.AccelAsc.comparison",
+        "Thesis.AccelAsc.visits_by_line"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-gen"
+      ]
     },
     {
       "id": "lem-freq-alg-accel-asc-visit-v",
@@ -2102,8 +2682,14 @@
         "cor-nnac",
         "sec-girc-accelerated-algorithm"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelAsc.freq_visit_nonterminal"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-asc"
+      ]
     },
     {
       "id": "lem-freq-alg-accel-asc-k=k-1",
@@ -2122,8 +2708,14 @@
         "alg-accel-asc-visit-v",
         "lem-freq-alg-accel-asc-visit-v"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelAsc.freq_decrement"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-asc"
+      ]
     },
     {
       "id": "lem-freq-alg-accel-asc-k=k+1",
@@ -2141,8 +2733,14 @@
         "alg-accel-asc-k=k-1",
         "lem-freq-alg-accel-asc-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelAsc.freq_increment"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-asc"
+      ]
     },
     {
       "id": "the-trs-alg-accel-asc",
@@ -2160,8 +2758,14 @@
         "alg-accel-asc-x=ak+1",
         "lem-freq-alg-accel-asc-k=k-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelAsc.total_reads"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-asc"
+      ]
     },
     {
       "id": "the-tws-alg-accel-asc",
@@ -2183,8 +2787,15 @@
         "lem-freq-alg-accel-asc-k=k-1",
         "lem-freq-alg-accel-asc-visit-v"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelAsc.total_writes",
+        "Thesis.AccelAsc.cost_equations"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-asc"
+      ]
     },
     {
       "id": "alg-accel-desc",
@@ -2197,8 +2808,19 @@
       ],
       "tier": "hard",
       "candidate_refs": [],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelDesc.correct",
+        "Thesis.AccelDesc.run_one",
+        "Thesis.AccelDesc.listing_head",
+        "Thesis.AccelDesc.iteration",
+        "Thesis.AccelDesc.one_execution",
+        "Thesis.AccelDesc.visits_by_line"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-rule-desc"
+      ]
     },
     {
       "id": "lem-freq-alg-accel-desc-q=q-1",
@@ -2215,8 +2837,14 @@
         "alg-accel-desc-dq-eq-2",
         "alg-accel-desc-q=q-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelDesc.freq_decrement"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-desc"
+      ]
     },
     {
       "id": "lem-freq-alg-accel-desc-q=q+1-e+freq-alg-accel-desc-q=q+1-p",
@@ -2236,8 +2864,14 @@
         "alg-accel-desc-q=q-1",
         "lem-freq-alg-accel-desc-q=q-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelDesc.freq_increments"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-desc"
+      ]
     },
     {
       "id": "the-trs-alg-accel-desc",
@@ -2256,8 +2890,14 @@
         "alg-accel-desc-visit",
         "lem-freq-alg-accel-desc-q=q-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelDesc.total_reads"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-desc"
+      ]
     },
     {
       "id": "the-tws-alg-accel-desc",
@@ -2278,8 +2918,15 @@
         "lem-freq-alg-accel-desc-q=q+1-e+freq-alg-accel-desc-q=q+1-p",
         "lem-freq-alg-accel-desc-q=q-1"
       ],
-      "declarations": [],
-      "status": "indexed"
+      "declarations": [
+        "Thesis.AccelDesc.total_writes",
+        "Thesis.AccelDesc.cost_equations"
+      ],
+      "status": "formalized",
+      "statement_review": "unreviewed",
+      "inspected_source_dependencies": [
+        "alg-accel-desc"
+      ]
     }
   ]
 }

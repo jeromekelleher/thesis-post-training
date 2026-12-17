@@ -1,0 +1,40 @@
+div[class$="_thmcontent"] {
+	border-left: .12rem solid #444;
+}
+
+div.proof_content {
+	border-left: .08rem solid grey;
+}
+
+.status-badge {
+	border: .1rem solid;
+	border-radius: .25rem;
+	color: #111;
+	font-size: .75rem;
+	font-weight: bold;
+	padding: 0 .35rem;
+}
+
+.formalized {
+	color: #146c43;
+	font-size: .75rem;
+	font-weight: bold;
+}
+
+span.review-status {
+	display: block;
+	border-left: .35rem solid;
+	color: #111;
+	padding: .2rem .6rem;
+}
+
+/* Colours match STATES in thesisstatus.py. */
+.status-accepted { background: #a6dfbf; border-color: #146c43; }
+.status-unreviewed { background: #ffd899; border-color: #9a5b00; }
+.status-partial { background: #b7d7f5; border-color: #0b5394; }
+.status-bounded { background: #dccbee; border-color: #6a3d9a; }
+.status-indexed { background: #ffffff; border-color: #666666; border-style: dashed; }
+
+pre {
+	overflow-x: auto;
+}

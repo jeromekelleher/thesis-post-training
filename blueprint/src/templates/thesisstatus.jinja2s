@@ -1,0 +1,7 @@
+name: reviewstatus
+<span class="review-status status-{{ obj.attributes.key.strip() }}"><strong>{{ obj.state[0] }}.</strong> {{ obj }}</span>
+
+name: leansource
+<a href="{{ obj.target }}" class="lean_decl"><code>{{ obj.attributes.decl.strip() }}</code></a>
+
+name: candidates

@@ -268,3 +268,164 @@ prefix at each visit. The ordered reference enumeration appears only in the
 proof. Positivity bounds the length of each output by n, while the seed needs
 two writes even at n=1. With the approved capacity of `max(2,n)`, the complete
 traces matched 17,253 independently enumerated visits on 705 inputs.
+
+## RuleGen costs
+
+The counted loop records the index and value of each array operand. Replaying
+the writes reconstructs the output buffer, including unchanged-value writes.
+The last write's position is one past the inner writes, and the cursor balance
+gives one fewer increment than decrement across a complete run. An independent
+enumerator reconstructed every operand for 17,253 visits in 705 runs. Two
+tool-free reviews led to a public erasure proof, operand replay, an explicit
+setup-inclusive total, and a test where the restriction is nonmonotone. A third
+review found no further issue in the code it received. Four isolated source
+completions passed the axiom audit, and strict replay reproduced three rejected
+compiler submissions. The recorded compiler timings measure replay of the
+saved authoring snapshots.
+
+## Terminal and nonterminal compositions
+
+The recurrence proof handles compositions of length at least three by bounding
+the sum of the first three parts. The thesis explicitly considers only the
+two-part case. Applying the displayed recurrence at a base case would give
+two terminal compositions for unrestricted (n,m) = (2,1), where there is
+only one. The finite-set definitions also recover the 5 terminal and 10
+nonterminal distinct partitions in the thesis figure for n = 12.
+
+The terminal batch contributes five isolated source completions, and the
+feasibility and generation definitions contribute seven. Their reviews remain
+pending with the author. The terminal authoring trace stores public tool
+actions, edits and compiler outcomes. Its proof records retain the attempted
+kernel decision on the partitions of 12 and the explicit enumeration that
+replaced it.
+
+## Chapter 3 identity table
+
+For each of the thirteen rows, the Lean evaluator compares the signed restriction
+count with a list of ascending partitions filtered by residue and multiplicity.
+A separate coin-change calculation matched all 365 positive totals. Eleven
+rows run through 25. The two signed repairs run through 45 to include
+four-part cases. The first incorrect values are −1 at n = 1 for Alladi and
+n = 2 for the last Göllnitz row, where both congruence counts are 1.
+
+## Accelerated generation and the Chapter 5 identities
+
+LexMin′ records its actual return line. AccelGen separates the two visit lines
+and compares their ordered outputs with the terminal and nonterminal filters.
+The kernel proof gives 2T reads and 2C−1 charged writes. The 396 independent
+small runs exercised all positive first-part bounds through 11 and six
+restrictions, including a step function.
+
+The Chapter 5 floor-sum identity has a direct induction on the enumeration
+recurrence. The terminal-count proof also passes through the Chapter 4
+recurrence. At n = 4 the two tail sums each equal one; the printed intermediate
+expression gives zero for both. Preserving that witness distinguishes an
+incorrect intermediate calculation from the valid equality of the sums.
+
+The RuleDesc result connects the partition sum to two observations of the
+listing. Its global proof counts trailing ones in bounded partitions. A
+separate transition lemma identifies the summand with the number of copies
+inserted in that step. The new live length minus the old live length, plus the
+number of trailing ones, gives that same summand. The recorded compiler edits
+include four unsuccessful submissions for these proofs.
+
+RecDesc required a different kind of source repair. Independent enumeration
+detects a stale cell in the printed run at n = 6. A transcription of the
+printed listing and a transcription with the leaf restoration share control
+flow, so the invocation theorem applies to both. A correct count alone cannot
+certify that the values handed to the visitor are partitions.
+
+For Chapter 5 the differential checker compared 55,769 visits across the
+printed and repaired recursive descending runs, RecAsc, RuleDesc, AccelAsc
+and AccelDesc, for positive totals through 25. A coin-change calculation
+supplied partition numbers, and the independent partition lists determined
+visit order, terminality and cursor frequencies. The checker compared charged
+and setup-inclusive writes separately. AccelDesc's singleton fault was also
+exercised on three buffer sizes.
+
+At n = 12, counting the archived circle marks independently reconciles the
+printed figures with the executors. Each entry below is a read/write pair.
+The write column for the tape includes initialization.
+
+| Generator | Figure caption | Marks in the archived tape | Charged by the theorems |
+|---|---:|---:|---:|
+| RuleAsc | 154 / 154 | 154 / 155 | 154 / 153 |
+| RuleDesc | 271 / 271 | 259 / 271 | 259 / 270 |
+| AccelAsc | 35 / 154 | 35 / 154 | 35 / 153 |
+| AccelDesc | 77 / 119 | 110 / 129 | 110 / 117 |
+
+The eight counts of marks agree with the physical totals in the formal
+executors. The caption totals come from the two figures in Chapter 5.
+[Archived tapes](thesis/graphics/algorithm-traces) · [Succession rule figure](thesis/gap/gap.tex#L1752) · [Accelerated figure](thesis/gap/gap.tex#L2921)
+
+## From the three pilot results to the chapter inventory
+
+The chapter inventory has 123 source IDs. At the start of this continuation, 28 had a formal
+result, one had a partial result and 94 had only an index entry. There are now 112 formalized
+items, eight with bounded checks and three with partial results. These counts use source IDs.
+A helper, an alternative proof or another evaluation of the same identity does not increase
+the source count. The new readings are pending author review.
+
+| Measurement | Pilot | Subsequent chapter work |
+|---|---|---|
+| Source yield | Three author-approved source results and six curated records | Every previously index-only item now has evidence. The continuation received no new author approvals. |
+| First submission | Three of three original prompts accepted, including two that supplied proof lemmas. A separate RuleAsc invariant prompt was rejected. | The development sessions include library search, compiler feedback and earlier lemmas. Only separately identified fresh attempts support a first-submission measurement. A pooled first-pass rate is unavailable. |
+| Failed submissions | One fresh RuleAsc invariant attempt has a reproduced rejection. Two discarded authoring sessions have cost telemetry. | The RuleDesc summation alone has four rejected edits that can be replayed. The stale RecDesc leaf at total six and the AccelDesc singleton fault are counterexamples to printed listings. Neither is a compiler rejection. |
+| Human time | Under one active minute for the initial conventions and three readings together | Active author time was not recorded. The grouped decisions remain open. |
+| Proof origin | Definition-based induction, a set-count repair and composition of verified program lemmas | Direct induction for the floor sum, transition and operand proofs for generators, Mathlib for Euler’s equality, and FormalPapers for both Rogers–Ramanujan identities. |
+
+The two Rogers–Ramanujan rows use the thesis's own list counters, including their zero-total
+behavior. Lean identifies the gap predicate with FormalPapers’ predicate on ordinary partitions,
+then specializes the two imported cardinality theorems. Their guarded axiom checks return
+only `propext`, `Classical.choice` and `Quot.sound`. The Alladi and Göllnitz signed repairs
+still leave the universal residue-class equalities open. The third partial item is RecDesc's
+average invocation count. Its exact ratio and strict bound are formalized, while its asymptotic
+error estimate is outside the plan.
+
+The normal Lake package built the Rogers–Ramanujan dependency with its upstream warning
+settings. The full library audit covered 3,941 thesis declarations. A separate optional run
+of the standalone `leanchecker` program terminated with a segmentation fault before producing
+a result. The retained evidence records the successful Lean builds and axiom checks and the
+failed standalone run separately.
+
+## Replay yield and cost of the continuation
+
+The 17 batch proof-task files contain 193 completions for 101 distinct source IDs. A source
+can contribute a main theorem and several supporting lemmas. The original six pilot records
+are separate. Of the 43 proofs in the first worked-example export, all replayed, but one
+question imported a theorem with exactly its own statement. The final export keeps the other
+42. The regression check rejects the retired prompt, and the original submission remains
+available in commit `6f62481`.
+
+| Derived record | Count | Verification |
+|---|---:|---|
+| Numeric question | 60 | Independent enumeration, Lean evaluation and a kernel-checked claim about the count, minimum or listing |
+| Statement | 104 | Source reading linked to its declarations and review scope |
+| Critic | 20 | Counterexample, correction or recorded decision, with the kind of evidence stated per item |
+| Augmentation | 30 | Includes 21 subgoal exercises checked both with a hole and with a verified completion |
+| Verified program | 11 | Listings run in Lean, in addition to the pilot's RuleAsc record |
+| Evidence index | 85 | Classification of published attempts, reviews and compiler ledgers |
+
+The numeric generator initially produced the right numbers under evaluation but could not
+prove them by reducing the library's well-founded recursion. A structurally recursive
+enumerator and a proof of its equality to the original enumeration made the numeric claims
+checkable by the kernel. The tests also change an answer and a claim independently and check
+that each is rejected. In the nine questions about the length of a minimum composition, the
+answers now take seven distinct values.
+
+The CLI reported **$112.7165143** across the 38 numbered review requests and 21 public
+authoring or review streams added since `a132d93`. Each session's final cumulative price
+is counted once. Ten streams or calls ended with a provider error. One other call returned a
+tool request without a verdict, and a follow-up supplied the review. This subtotal excludes
+coordinator usage, VM time and author effort. Proofs from these development sessions had
+access to earlier results, so the subtotal does not estimate a cost per blind success.
+
+The blueprint distinguishes proof coverage from acceptance of a reading. Nine source items
+meet its full acceptance criteria, and eight of those also carry a linked-proof mark. All
+15 historical approvals that covered Lean statements were recompiled. Fourteen still match
+the current statement and definition digests. The other three of the 18 historical approvals
+cover readings only. [Coverage and approval scope](blueprint/COVERAGE.md)
+
+The complete default validator ran in a clean checkout at `1b7fada`. It checked 528
+records in 32 files with zero structural errors, and all 25 replay groups passed.
+The corpus and blueprint regression suites passed 62 and 108 tests, respectively.

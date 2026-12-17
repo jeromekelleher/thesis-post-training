@@ -113,6 +113,15 @@ The standalone LexMin listing is a fourth inventory target. Its `loop` and `run`
 and the two uniqueness theorems are included in the current-module audit. Seven historical
 completions still map to the other three source items.
 
+## Source migrations
+
+`inventory/migrations/enumeration-steps.json` records one compatibility change to the current
+sources. `files` maps each path to its SHA-256 before and after, with a null `before` for the
+new module. `before_revision` is the commit holding the earlier sources. `renamed` pairs each
+old theorem with the new one of the same type, and `reproved` lists every theorem whose proof
+term changed. The record approves nothing on the author's behalf. Historical replays ignore it
+and use the digests and revisions in their own manifests.
+
 ## RuleGen buffer records
 
 `rulegen-buffer/tasks.jsonl` contains four supporting proofs for a single iteration
@@ -156,3 +165,32 @@ audit the proofs. After `lake build` in `lean/`, run
 `uv run tools/check_rulegen_buffer.py` from the repository root to compare
 the complete visit sequences and the underlying array steps with an independent
 enumeration.
+
+The RuleGen cost batch keeps tool-free adversarial reviews in
+`datasets/rulegen-cost/evidence/reviews.jsonl`. The prompt and response are the
+public texts exchanged with the reviewer, with model, CLI version, duration
+and reported cost. These are development records for the RuleGen source family.
+The compiler ledger separately labels strict replay of saved authoring inputs.
+
+The terminal, accelerated and partition-mathematics authoring streams retain
+public actions and source edits in execution order. Each tool result references
+its call by step number. Compiler output is filtered to diagnostics and build
+outcomes. The review JSONL records separately preserve the prompt and public
+response. An empty provider response is recorded as an unsuccessful review.
+
+## Public cross-family review sessions
+
+The continuation's `evidence/reviews.jsonl` files retain the prompt as presented
+to the reviewer, its public response, the model identifier, elapsed time and
+the provider's reported list cost. Authoring traces retain public tool actions,
+file edits, selected compiler diagnostics and the final response. These files
+exclude private reasoning and provider session credentials. A review may cover
+several source families and reveal their solutions. Such material is provenance
+for a public development corpus and cannot serve as blind evaluation input.
+
+`partition-algorithms/evidence/ruledesc-compiler.jsonl` reconstructs four
+failed RuleDesc summation proofs by applying each stored edit in order.
+`python3 tools/check_partition_repairs.py` re-elaborates them against the
+imports pinned by the partition-algorithms ledger and checks the expected
+diagnostic. The completed proofs of the sum and the transition are separate
+items in that ledger.

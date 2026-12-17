@@ -1,0 +1,16 @@
+\newcommand{\ahfmt}[1]{\textsc{#1}}
+
+% Dependency graph and Lean metadata have no printed form.
+\newcommand{\lean}[1]{}
+\newcommand{\leanok}{}
+\newcommand{\uses}[1]{}
+\newcommand{\candidates}[1]{}
+
+\newcommand{\reviewstatus}[2]{\par\noindent\textbf{\csname status#1\endcsname.} #2\par}
+\newcommand{\statusaccepted}{Accepted}
+\newcommand{\statusunreviewed}{Unreviewed}
+\newcommand{\statuspartial}{Partial}
+\newcommand{\statusbounded}{Bounded}
+\newcommand{\statusindexed}{Still indexed}
+\newcommand{\leansource}[2]{\href{#2}{\texttt{\detokenize{#1}}}}
+\newcommand{\stacksum}[3]{\sum_{\substack{#1\\#2}}#3}

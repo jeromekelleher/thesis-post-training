@@ -1,0 +1,129 @@
+{
+  "source_revision": "702ccf5c40e862bd862f6e86bfa2a4d9200473c3",
+  "pre_edit_revision": "4b9fa307550bd13bfdae0bf3f0d7742d0e2d15d2",
+  "formal_revision": "49979ed2b97f6188af47063adec084df0028680e",
+  "split": "counting-development",
+  "statement_review": "pending author review",
+  "human_active_minutes": null,
+  "capture": "git-snapshot",
+  "files": {
+    "lean/Thesis/Examples/Additive.lean": "d0b5645611ad5da5b3f7518562d1ae23e8c97f199e59a334c247c0ee157f0999",
+    "lean/Thesis/Examples/Basic.lean": "4c28c82769ffd85f9308818538b1f7280023a0ea475e783dfd08939077193ea9",
+    "lean/Thesis/Examples/Identities.lean": "771d810c426149bcfc2aa09799b99cf781f9817698f605873ee17828e14c7f1a",
+    "lean/Thesis/Examples/RogersRamanujan.lean": "aa899112f4efa4aa2d47393356554bcca4f0e67605ccc4f4b25833e41235c020",
+    "lean/Thesis/IRC/Alladi.lean": "bef462f77e9ff3bb777bacf4b9548c670b3f4e56fa9eb212fd04924e887943ad",
+    "lean/Thesis/IRC/Basic.lean": "afe98fbecedfe4e05bbf9b9b802505456c7398bd61a90e65d02b2a1f040f95b0",
+    "lean/Thesis/IRC/Bijection.lean": "96c870f4a22f85f33582b1c65dd6db4393f247c20dbfe529f2d1e7657e717cd6",
+    "lean/Thesis/IRC/Counting.lean": "9407589189f1479f7313033a1e68e419a5d928f12a7fd654830c1b9201652924",
+    "lean/Thesis/IRC/Enumeration.lean": "fdd401e7e70bdbcf4cf4a5970dc6ba68dc66b124323e5909bd928b642e3e813f",
+    "lean/Thesis/IRC/Feasibility.lean": "490a2a1d43167a24c3f3060f7b41de3a76ffde359fab08f491fc6b298da9b8f9",
+    "lean/Thesis/IRC/IdentityTable.lean": "e1a4c8f42a6cb08ca17d08f5c0ea2dca1162d42f53c40879eec7eed55cbfc2ba",
+    "lean/Thesis/PartitionTheory/Basic.lean": "619cf273c3bd5274f6f188b573136427e360139a73f3d46fa501ba85fce507aa",
+    "lean/Thesis/Partitions.lean": "1b033b7d56d0415c7a5978f39ed20faeba00c3588d714d43988c71d2735af382",
+    "lean/lake-manifest.json": "e6ebdf7ba57bb812596743b5154eb2e524376d3fe84368df6611322ed4d9cf9f",
+    "lean/lakefile.toml": "948f5644e708677ad28029b43c8378a8b2b5647da67bb3c388951d9a02d15de4",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "thesis/irc/irc.tex": "cd877b8138146bafc8d8c11ba60479b81130548b9e2f60ecd0043fcff78cfd9b"
+  },
+  "targets": {
+    "tab-enumerative-dualities/rogers-ramanujan-1": {
+      "file": "Thesis/Examples/RogersRamanujan.lean",
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_first",
+        "Thesis.Examples.rogersRamanujan_first_row"
+      ],
+      "reading": "For every positive total, the number of partitions with adjacent gaps at least two equals the number whose parts are 1 or 4 modulo five. Both thesis counters omit the empty partition and return zero at total zero.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          1144,
+          1146
+        ]
+      }
+    },
+    "tab-enumerative-dualities/rogers-ramanujan-2": {
+      "file": "Thesis/Examples/RogersRamanujan.lean",
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_second",
+        "Thesis.Examples.rogersRamanujan_second_row"
+      ],
+      "reading": "For every positive total, the number of partitions with adjacent gaps at least two and no part equal to one equals the number whose parts are 2 or 3 modulo five. Both thesis counters omit the empty partition and return zero at total zero.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          1147,
+          1149
+        ]
+      }
+    }
+  },
+  "task_roles": {
+    "library specialization": [
+      "Thesis.Examples.rogersRamanujan_first",
+      "Thesis.Examples.rogersRamanujan_second"
+    ],
+    "source result": [
+      "Thesis.Examples.rogersRamanujan_first_row",
+      "Thesis.Examples.rogersRamanujan_second_row"
+    ]
+  },
+  "completed_targets": [
+    "tab-enumerative-dualities/rogers-ramanujan-1",
+    "tab-enumerative-dualities/rogers-ramanujan-2"
+  ],
+  "evaluation_scope": "Library-assisted development proofs. The two imported identities are explicit premises of the formalization task and are available in its replay context. These are public worked examples.",
+  "source_overlaps": [],
+  "split_exposures": [
+    {
+      "exposes": "Thesis.Alladi.printed_counterexample",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.rogersRamanujan_first",
+        "Thesis.Examples.rogersRamanujan_first_row",
+        "Thesis.Examples.rogersRamanujan_second",
+        "Thesis.Examples.rogersRamanujan_second_row"
+      ]
+    },
+    {
+      "exposes": "Thesis.Alladi.repaired_count",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.rogersRamanujan_first",
+        "Thesis.Examples.rogersRamanujan_first_row",
+        "Thesis.Examples.rogersRamanujan_second",
+        "Thesis.Examples.rogersRamanujan_second_row"
+      ]
+    },
+    {
+      "exposes": "Thesis.Examples.alladi_lhs",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.rogersRamanujan_first",
+        "Thesis.Examples.rogersRamanujan_first_row",
+        "Thesis.Examples.rogersRamanujan_second",
+        "Thesis.Examples.rogersRamanujan_second_row"
+      ]
+    },
+    {
+      "exposes": "Thesis.Examples.alladi_row_at",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.rogersRamanujan_first",
+        "Thesis.Examples.rogersRamanujan_first_row",
+        "Thesis.Examples.rogersRamanujan_second",
+        "Thesis.Examples.rogersRamanujan_second_row"
+      ]
+    },
+    {
+      "exposes": "Thesis.feasible_initial_parts",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.rogersRamanujan_first",
+        "Thesis.Examples.rogersRamanujan_first_row",
+        "Thesis.Examples.rogersRamanujan_second",
+        "Thesis.Examples.rogersRamanujan_second_row"
+      ]
+    }
+  ],
+  "tasks_sha256": "c7f7e69cc1ddf4918d476e87df0780ce91aa3d8a15394c39d57b1f0f94d59e5a"
+}

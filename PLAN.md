@@ -81,11 +81,10 @@ and dataset mappings can use the chapter index's stable source IDs.
 | Partition algorithms (Ch5) | RecAsc, RuleAsc and the optimized AccelAsc (compare each listing with its general generator), RecDesc (Ruskey), RuleDesc, AccelDesc (Zoghbi–Stojmenović): invocation counts p(n)+p(n−1), reads/writes (e.g. Σp(x)−n, 2p(n)−p(n−2)−2, p(n)+p(n−2)−2); eqn-sum-pn-m-n′ | hard |
 | Out of scope / stretch | Asymptotic corollaries (O(n^{−1/6}), Hardy–Ramanujan / Odlyzko); timing tables; identity table (Rogers–Ramanujan, Göllnitz–Gordon, Schur, Alladi): full proofs are a stretch goal, finite checks for n ≤ N are in scope | stretch |
 
-**Tabulate complexity backlog.** The indexed prose claim `tabulate-complexity` gives
-O(N²) time and space for the Chapter 3 listing. A future proof should count the
-N(N−1)/2 inner-loop iterations and N(N+1)/2 stored cells, then state the cost assumptions
-for evaluating σ, arithmetic on counts and array access. Table correctness is already
-proved in `alg-tabulate`. [Thesis, lines 1078–1081](thesis/irc/irc.tex#L1078-L1081)
+**Tabulate complexity.** The verified listing executes N(N−1)/2 inner iterations and stores
+N(N+1)/2 count cells. For positive N this gives a quadratic time bound when evaluating σ,
+adding counts and indexing an array have a fixed per-iteration budget. The space bound
+counts cells. [Lean proof](lean/Thesis/Algorithms/TabulateCost.lean) · [Thesis, lines 1078–1081](thesis/irc/irc.tex#L1078-L1081)
 
 **RuleGen correctness.** `Thesis.RuleGen.advance_refines` verifies a single iteration on the
 existing buffer. The two reads select the last live pair and the inner loop overwrites it
@@ -98,11 +97,12 @@ p. 46). `Thesis.LexSucc.successor_correct` proves that abstract succession rule,
 Theorem 4.7, p. 89, is formalized by `Thesis.RuleGen.correct`. The seed uses the
 author's `max(2,n)` physical cells and produces the minimum on its first iteration.
 The loop then follows the ordered enumeration through the final visit [n].
-Next count the cursor decrements and increments in the listing to derive its array
-read and write counts. [RuleGen analysis](thesis/girc/girc.tex#L1030-L1086)
-In a separate dependency cleanup, move the enumeration branch and stop lemmas
-from `Thesis.RecGen` to `Thesis.IRC`, retain compatible names for existing clients, and
-verify the affected current-source baselines and pinned historical replays.
+The logged execution proves the exact decrement and increment frequencies, 2C reads and
+2C−1 charged writes for C visits. The two setup writes are recorded separately.
+[Lean proof](lean/Thesis/Algorithms/RuleGenCost.lean) · [RuleGen analysis](thesis/girc/girc.tex#L1030-L1086)
+The enumeration branch, empty and stop lemmas are in `Thesis.IRC.EnumerationSteps`.
+LexMin and the listing machine import them without a generator, and `Thesis.RecGen` keeps
+its earlier names. [Migration record](inventory/migrations/enumeration-steps.json)
 
 ### Candidate errata and review evidence
 

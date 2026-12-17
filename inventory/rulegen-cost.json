@@ -1,0 +1,65 @@
+{
+  "source_revision": "702ccf5c40e862bd862f6e86bfa2a4d9200473c3",
+  "pre_edit_revision": "a132d939c35f7dd53c5bb3e94630e11816597a46",
+  "formal_revision": "e2998cf79c8f960bc5e944ecd4b8fc68dae75f33",
+  "split": "counting-development",
+  "statement_review": "pending author review",
+  "human_active_minutes": null,
+  "files": {
+    "lean/Thesis/IRC/Basic.lean": "afe98fbecedfe4e05bbf9b9b802505456c7398bd61a90e65d02b2a1f040f95b0",
+    "lean/Thesis/IRC/Bijection.lean": "96c870f4a22f85f33582b1c65dd6db4393f247c20dbfe529f2d1e7657e717cd6",
+    "lean/Thesis/IRC/Enumeration.lean": "fdd401e7e70bdbcf4cf4a5970dc6ba68dc66b124323e5909bd928b642e3e813f",
+    "lean/Thesis/Algorithms/RecGen.lean": "f4d946ac726f9a3481ec71a1683a5382ed5184bbdd44eaca5a67c2d22363a28c",
+    "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258",
+    "thesis/girc/girc.tex": "94dd67696b643185586fc3dfdce5a77e5622d02e56a50e668dd9a9c14c3de85b",
+    "lean/Thesis/Algorithms/LexMin.lean": "8fa7e4b894a02982a3d36ae890f06c046d75d8c6c352092933eb5a81ac25ffbc",
+    "lean/Thesis/Algorithms/RuleGen.lean": "0da1e53697ce15aac5ab4018cb3b1adc7ec67df746db42bd5720cc2fbdba277b",
+    "lean/Thesis/Generation/LexSucc.lean": "124d64a067c25cdbbb59039696ff82d80854bb66b2d86f4df14d6e7e6dc4341b",
+    "lean/Thesis/Algorithms/RuleGenCorrect.lean": "b8fe4e61b06625f443f5516a1f4661465e6c507f53fff2d39c79c731cd795229",
+    "lean/Thesis/IRC/Counting.lean": "9407589189f1479f7313033a1e68e419a5d928f12a7fd654830c1b9201652924",
+    "lean/Thesis/Algorithms/RuleGenCost.lean": "b2ce1d5a0e80a827bb39210ab29237e52b64b7b19b6795aa2d4bb540e3485b44"
+  },
+  "targets": {
+    "lem-freq-alg-rule-gen-k=k-1": {
+      "file": "Thesis/Algorithms/RuleGenCost.lean",
+      "declarations": [
+        "decrements_exact"
+      ],
+      "reading": "Every outer iteration decrements the cursor once, including the first iteration from the seed."
+    },
+    "lem-freq-alg-rule-gen-k=k+1": {
+      "file": "Thesis/Algorithms/RuleGenCost.lean",
+      "declarations": [
+        "increments_exact"
+      ],
+      "reading": "The cursor starts at two and stops at one, so inner increments occur one fewer time than decrements."
+    },
+    "the-trs-alg-rule-gen": {
+      "file": "Thesis/Algorithms/RuleGenCost.lean",
+      "declarations": [
+        "reads_exact"
+      ],
+      "reading": "Count the two indexed reads before each inner loop, including the initial reads of the seed."
+    },
+    "the-tws-alg-rule-gen": {
+      "file": "Thesis/Algorithms/RuleGenCost.lean",
+      "declarations": [
+        "writes_exact"
+      ],
+      "reading": "Count all inner and final writes, including repeated values. The two seed assignments are setup."
+    }
+  },
+  "task_roles": {
+    "line-frequency projection": [
+      "decrements_exact",
+      "increments_exact"
+    ],
+    "indexed access projection": [
+      "reads_exact",
+      "writes_exact"
+    ]
+  },
+  "fresh_attempt": null
+}

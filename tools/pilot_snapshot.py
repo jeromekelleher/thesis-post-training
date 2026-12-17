@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -49,25 +50,54 @@ def historical_build(inv):
     return build_package(sources)
 
 
+def package_directory(package):
+    """Lake escapes a name such as «cslib-frontier» in the lock, but not in its directory."""
+    name = package["name"]
+    if name.startswith("«") and name.endswith("»"):
+        name = name[1:-1]
+    check(name not in {"", ".", ".."} and Path(name).name == name, f"invalid package directory: {name}")
+    return name
+
+
+def lock_is_current(work):
+    """Check that the working tree uses a snapshot's toolchain and has every entry of its lock.
+
+    The working tree may lock further packages. Whole entries are compared because Lake resets the
+    remote of an installed package whose URL differs."""
+    current, pinned = (json.loads((path / "lake-manifest.json").read_text())["packages"] for path in (LEAN, work))
+    return ((work / "lean-toolchain").read_text() == (LEAN / "lean-toolchain").read_text()
+            and all(package in current for package in pinned))
+
+
 @contextmanager
-def build_package(sources, targets=()):
-    """Share locked third-party packages and build project oleans from the selected sources."""
+def build_package(sources, targets=(), seed=None):
+    """Share locked third-party packages and build project oleans from the selected sources.
+    Lake reuses a seeded artifact if its trace agrees with its inputs. The trace does not cover the
+    artifact's own contents, so seed only from a build that can be trusted."""
     with tempfile.TemporaryDirectory(prefix="thesis-replay-") as directory:
         work = Path(directory)
         for name, text in sources.items():
             dest = work / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text)
+        # Import here since replay_modules uses the snapshot context manager for legacy batches.
+        from replay_modules import TOOLCHAIN_LIBRARIES, extract, package_problem, provide_packages
+
+        lock = json.loads((work / "lake-manifest.json").read_text())["packages"]
         packages = LEAN / ".lake/packages"
-        lock = json.loads((work / "lake-manifest.json").read_text())
-        # A changed dependency lock gets its own checkout through Lake.
-        if (work / "lake-manifest.json").read_bytes() == (LEAN / "lake-manifest.json").read_bytes() and all(
-            (packages / p["name"]).is_dir() and subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=packages / p["name"], text=True).strip() == p["rev"]
-            for p in lock["packages"]
-        ):
+        if lock_is_current(work) and not package_problem(packages, lock):
             (work / ".lake").mkdir()
             (work / ".lake/packages").symlink_to(packages, target_is_directory=True)
+        else:
+            modules = {str(p): text for p, text in sources.items()
+                       if str(p).endswith(".lean") and Path(p).name != "lakefile.lean"}
+            headers = extract({"headers": modules}, work, (work / "lean-toolchain").read_text())
+            roots = {Path(p).parts[0].split(".")[0] for p in modules}
+            imports = {m for names in headers.values() for m in names
+                       if m.split(".")[0] not in roots | TOOLCHAIN_LIBRARIES}
+            provide_packages(work, sorted(imports))
+        if seed is not None and seed.is_dir():
+            shutil.copytree(seed, work / ".lake/build", symlinks=True)
         env = os.environ.copy()
         env.pop("LEAN_PATH", None)
         subprocess.run(["lake", "build", *targets], cwd=work, env=env, check=True, stdout=subprocess.PIPE)

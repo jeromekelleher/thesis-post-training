@@ -1,0 +1,56 @@
+{
+  "source_revision": "702ccf5c40e862bd862f6e86bfa2a4d9200473c3",
+  "pre_edit_revision": "a132d939c35f7dd53c5bb3e94630e11816597a46",
+  "formal_revision": "cebbfa046c077734b30678243c1f8379271a453b",
+  "split": "counting-development",
+  "statement_review": "pending author review",
+  "human_active_minutes": null,
+  "capture": "git-snapshot",
+  "files": {
+    "lean/Thesis/Algorithms/Tabulate.lean": "90bc083e8fcf1838789129a70ea58bba7adf158773c4c2a8f3ff2e300cc9a9b1",
+    "lean/Thesis/Algorithms/TabulateCost.lean": "2bf95fad13e8be7ef6643f871872e1a0ef476a5ae2ef6e01ac436d0a45f0a939",
+    "lean/Thesis/IRC/Basic.lean": "afe98fbecedfe4e05bbf9b9b802505456c7398bd61a90e65d02b2a1f040f95b0",
+    "lean/Thesis/IRC/Bijection.lean": "96c870f4a22f85f33582b1c65dd6db4393f247c20dbfe529f2d1e7657e717cd6",
+    "lean/Thesis/IRC/Counting.lean": "9407589189f1479f7313033a1e68e419a5d928f12a7fd654830c1b9201652924",
+    "lean/Thesis/IRC/Enumeration.lean": "fdd401e7e70bdbcf4cf4a5970dc6ba68dc66b124323e5909bd928b642e3e813f",
+    "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+    "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "thesis/irc/irc.tex": "cd877b8138146bafc8d8c11ba60479b81130548b9e2f60ecd0043fcff78cfd9b"
+  },
+  "targets": {
+    "tabulate-complexity": {
+      "file": "Thesis/Algorithms/TabulateCost.lean",
+      "declarations": [
+        "Thesis.Tabulate.exact_cost",
+        "Thesis.Tabulate.quadratic_bound"
+      ],
+      "reading": "Count successful row appends and stored count cells. Uniform per-row and per-iteration budgets, including restriction evaluation and arithmetic, give a quadratic unit-cost bound.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          1078,
+          1081
+        ]
+      }
+    }
+  },
+  "task_roles": {
+    "source result": [
+      "Thesis.Tabulate.exact_cost",
+      "Thesis.Tabulate.quadratic_bound"
+    ]
+  },
+  "source_overlaps": [],
+  "split_exposures": [
+    {
+      "exposes": "Thesis.feasible_initial_parts",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Tabulate.exact_cost",
+        "Thesis.Tabulate.quadratic_bound"
+      ]
+    }
+  ],
+  "tasks_sha256": "f202e13ff5cd91c59fa12c6c59d26368b6394070a22c122fe91f13c0649a32e6"
+}

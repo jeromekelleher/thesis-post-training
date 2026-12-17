@@ -1,0 +1,457 @@
+{
+  "source_revision": "702ccf5c40e862bd862f6e86bfa2a4d9200473c3",
+  "pre_edit_revision": "9a31e1f3fc7fa0e9accec481f61a68cdcf545164",
+  "formal_revision": "a319783c616f2b643f6122cf36409106edec2fbd",
+  "split": "counting-development",
+  "statement_review": "pending author review",
+  "human_active_minutes": null,
+  "capture": "git-snapshot",
+  "files": {
+    "lean/Thesis/Examples/Additive.lean": "d0b5645611ad5da5b3f7518562d1ae23e8c97f199e59a334c247c0ee157f0999",
+    "lean/Thesis/Examples/Basic.lean": "4c28c82769ffd85f9308818538b1f7280023a0ea475e783dfd08939077193ea9",
+    "lean/Thesis/Examples/Identities.lean": "771d810c426149bcfc2aa09799b99cf781f9817698f605873ee17828e14c7f1a",
+    "lean/Thesis/Examples/Multiplicative.lean": "54270a1ad95c97e7042d2bd572d81f376fccde23020d429030aaca21266825de",
+    "lean/Thesis/Examples/Supplements.lean": "a77cf58e4b8043c6ca7f4bed8271fb24da3a9542dbf8c89816174f5e912c9fee",
+    "lean/Thesis/IRC/Alladi.lean": "bef462f77e9ff3bb777bacf4b9548c670b3f4e56fa9eb212fd04924e887943ad",
+    "lean/Thesis/IRC/Basic.lean": "afe98fbecedfe4e05bbf9b9b802505456c7398bd61a90e65d02b2a1f040f95b0",
+    "lean/Thesis/IRC/Bijection.lean": "96c870f4a22f85f33582b1c65dd6db4393f247c20dbfe529f2d1e7657e717cd6",
+    "lean/Thesis/IRC/Counting.lean": "9407589189f1479f7313033a1e68e419a5d928f12a7fd654830c1b9201652924",
+    "lean/Thesis/IRC/Enumeration.lean": "fdd401e7e70bdbcf4cf4a5970dc6ba68dc66b124323e5909bd928b642e3e813f",
+    "lean/Thesis/IRC/Feasibility.lean": "490a2a1d43167a24c3f3060f7b41de3a76ffde359fab08f491fc6b298da9b8f9",
+    "lean/Thesis/IRC/IdentityTable.lean": "e1a4c8f42a6cb08ca17d08f5c0ea2dca1162d42f53c40879eec7eed55cbfc2ba",
+    "lean/Thesis/PartitionTheory/Basic.lean": "619cf273c3bd5274f6f188b573136427e360139a73f3d46fa501ba85fce507aa",
+    "lean/Thesis/Partitions.lean": "1b033b7d56d0415c7a5978f39ed20faeba00c3588d714d43988c71d2735af382",
+    "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+    "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "thesis/irc/irc.tex": "cd877b8138146bafc8d8c11ba60479b81130548b9e2f60ecd0043fcff78cfd9b"
+  },
+  "targets": {
+    "example/unrestricted-compositions": {
+      "file": "Thesis/Examples/Additive.lean",
+      "declarations": [
+        "Thesis.Examples.unrestricted_iff",
+        "Thesis.Examples.unrestrictedEquiv_blocks",
+        "Thesis.Examples.unrestricted_count"
+      ],
+      "reading": "For n>0 the constant restriction 1 gives all ordered compositions, in bijection with Mathlib compositions, with count 2^(n−1).",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          451,
+          469
+        ]
+      }
+    },
+    "example/unrestricted-partitions": {
+      "file": "Thesis/Examples/Additive.lean",
+      "declarations": [
+        "Thesis.Examples.partitions_iff"
+      ],
+      "reading": "The identity restriction describes ascending partitions, with a part-preserving equivalence to ordinary partitions.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          471,
+          509
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.partitionsEquiv_parts": "Thesis/Examples/Supplements.lean",
+        "Thesis.Examples.partitionsEquiv_symm_val": "Thesis/Examples/Supplements.lean"
+      }
+    },
+    "example/distinct-parts": {
+      "file": "Thesis/Examples/Additive.lean",
+      "declarations": [
+        "Thesis.Examples.distinct_iff",
+        "Thesis.Examples.distinct_eight"
+      ],
+      "reading": "The strict unit gap describes partitions with distinct parts, and the enumerator gives the displayed partitions of 8.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          510,
+          551
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.distinctEquiv_parts": "Thesis/Examples/Supplements.lean"
+      }
+    },
+    "example/rogers-ramanujan": {
+      "file": "Thesis/Examples/Additive.lean",
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_iff",
+        "Thesis.Examples.rogersRamanujan_twelve"
+      ],
+      "reading": "A gap of two describes the partition class. Its membership, feasible parts and complete list at 12 are verified.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          552,
+          617
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.rogersRamanujanEquiv_parts": "Thesis/Examples/Supplements.lean"
+      }
+    },
+    "example/gollnitz-gordon": {
+      "file": "Thesis/Examples/Additive.lean",
+      "declarations": [
+        "Thesis.Examples.gollnitzGordon_iff",
+        "Thesis.Examples.gollnitzGordon_printed_feasibility",
+        "Thesis.Examples.gollnitzGordon_thirteen"
+      ],
+      "reading": "The minimum gap of two is strict after an even part. Feasibility includes the singleton, which the printed inequality omits.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          618,
+          661
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.gollnitzGordonEquiv_parts": "Thesis/Examples/Supplements.lean"
+      }
+    },
+    "example/schur": {
+      "file": "Thesis/Examples/Additive.lean",
+      "declarations": [
+        "Thesis.Examples.schur_iff",
+        "Thesis.Examples.schur_feasible"
+      ],
+      "reading": "The minimum gap is three and is strict after a multiple of three.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          662,
+          666
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.schurEquiv_parts": "Thesis/Examples/Supplements.lean"
+      }
+    },
+    "example/gollnitz": {
+      "file": "Thesis/Examples/Additive.lean",
+      "declarations": [
+        "Thesis.Examples.gollnitz_iff",
+        "Thesis.Examples.gollnitz_twelve"
+      ],
+      "reading": "The worked example imposes the conditional gap of six. The signed identity in the table also excludes parts 1 and 3.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          667,
+          672
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.gollnitzEquiv_parts": "Thesis/Examples/Supplements.lean",
+        "Thesis.Examples.gollnitz_gap_only_partition": "Thesis/Examples/Supplements.lean",
+        "Thesis.Examples.gollnitz_no_initial_bound": "Thesis/Examples/Supplements.lean"
+      }
+    },
+    "example/multiplicative": {
+      "file": "Thesis/Examples/Multiplicative.lean",
+      "declarations": [
+        "Thesis.Examples.strictRatio_iff",
+        "Thesis.Examples.printedRatio_represents_iff",
+        "Thesis.Examples.three_halves_witness",
+        "Thesis.Examples.golden_sixteen",
+        "Thesis.Examples.multiple_iff"
+      ],
+      "reading": "A strict real quotient is represented by floor(γx)+1. For nonnegative γ the printed ceiling formula works for integral or irrational γ. The integer multiple restriction and the finite irrational example are verified.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          730,
+          795
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.printedRatio_nondecreasing": "Thesis/Examples/Supplements.lean",
+        "Thesis.Examples.printedRatio_class_iff": "Thesis/Examples/Supplements.lean",
+        "Thesis.Examples.printed_golden_sixteen": "Thesis/Examples/Supplements.lean",
+        "Thesis.Examples.strictRatioEquiv_parts": "Thesis/Examples/Supplements.lean",
+        "Thesis.Examples.multipleEquiv_parts": "Thesis/Examples/Supplements.lean"
+      }
+    },
+    "tab-enumerative-dualities/distinct": {
+      "file": "Thesis/Examples/Identities.lean",
+      "declarations": [
+        "Thesis.Examples.distinct_row"
+      ],
+      "reading": "For every total the first row equates its IRC count to partitions into odd parts, by the Mathlib odd/distinct theorem.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          1139,
+          1141
+        ]
+      }
+    },
+    "tab-enumerative-dualities/rogers-ramanujan-1": {
+      "file": "Thesis/Examples/Identities.lean",
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_first_at",
+        "Thesis.Examples.rogersRamanujan_first_row_iff"
+      ],
+      "reading": "The IRC equality at each positive total is equivalent to the published first Rogers–Ramanujan partition identity.",
+      "coverage": "Both finite classes have been identified at every positive total. The unconditional Rogers–Ramanujan congruence identity is separate.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          1144,
+          1146
+        ]
+      }
+    },
+    "tab-enumerative-dualities/rogers-ramanujan-2": {
+      "file": "Thesis/Examples/Identities.lean",
+      "declarations": [
+        "Thesis.Examples.rogersRamanujan_second_at",
+        "Thesis.Examples.rogersRamanujan_second_row_iff"
+      ],
+      "reading": "The IRC equality at each positive total is equivalent to the published second Rogers–Ramanujan partition identity.",
+      "coverage": "Both finite classes have been identified at every positive total. The unconditional Rogers–Ramanujan congruence identity is separate.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          1147,
+          1149
+        ]
+      }
+    },
+    "tab-enumerative-dualities/gollnitz-big": {
+      "file": "Thesis/Examples/Identities.lean",
+      "declarations": [
+        "Thesis.Examples.gollnitz_lhs",
+        "Thesis.Examples.gollnitz_row_iff"
+      ],
+      "reading": "The corrected signed expression counts the gap class with parts 1 and 3 excluded. The universal residue-class equality is a stretch target.",
+      "coverage": "The signed exclusion count and reduction to the published identity are proved. The universal congruence equality is a stretch target.",
+      "source": {
+        "path": "thesis/irc/irc.tex",
+        "lines": [
+          1198,
+          1201
+        ]
+      },
+      "supporting_tasks": {
+        "Thesis.Examples.gollnitz_twelve_counts": "Thesis/Examples/Supplements.lean"
+      }
+    }
+  },
+  "task_roles": {
+    "source result": [
+      "Thesis.Examples.unrestricted_iff",
+      "Thesis.Examples.unrestrictedEquiv_blocks",
+      "Thesis.Examples.unrestricted_count",
+      "Thesis.Examples.partitions_iff",
+      "Thesis.Examples.distinct_iff",
+      "Thesis.Examples.distinct_eight",
+      "Thesis.Examples.rogersRamanujan_iff",
+      "Thesis.Examples.rogersRamanujan_twelve",
+      "Thesis.Examples.gollnitzGordon_iff",
+      "Thesis.Examples.gollnitzGordon_printed_feasibility",
+      "Thesis.Examples.gollnitzGordon_thirteen",
+      "Thesis.Examples.schur_iff",
+      "Thesis.Examples.schur_feasible",
+      "Thesis.Examples.gollnitz_iff",
+      "Thesis.Examples.gollnitz_twelve",
+      "Thesis.Examples.strictRatio_iff",
+      "Thesis.Examples.printedRatio_represents_iff",
+      "Thesis.Examples.three_halves_witness",
+      "Thesis.Examples.golden_sixteen",
+      "Thesis.Examples.multiple_iff",
+      "Thesis.Examples.distinct_row",
+      "Thesis.Examples.rogersRamanujan_first_at",
+      "Thesis.Examples.rogersRamanujan_first_row_iff",
+      "Thesis.Examples.rogersRamanujan_second_at",
+      "Thesis.Examples.rogersRamanujan_second_row_iff",
+      "Thesis.Examples.gollnitz_lhs",
+      "Thesis.Examples.gollnitz_row_iff"
+    ],
+    "supporting lemma": [
+      "Thesis.Examples.partitionsEquiv_parts",
+      "Thesis.Examples.partitionsEquiv_symm_val",
+      "Thesis.Examples.distinctEquiv_parts",
+      "Thesis.Examples.rogersRamanujanEquiv_parts",
+      "Thesis.Examples.gollnitzGordonEquiv_parts",
+      "Thesis.Examples.schurEquiv_parts",
+      "Thesis.Examples.gollnitzEquiv_parts",
+      "Thesis.Examples.gollnitz_gap_only_partition",
+      "Thesis.Examples.gollnitz_no_initial_bound",
+      "Thesis.Examples.printedRatio_nondecreasing",
+      "Thesis.Examples.printedRatio_class_iff",
+      "Thesis.Examples.printed_golden_sixteen",
+      "Thesis.Examples.strictRatioEquiv_parts",
+      "Thesis.Examples.multipleEquiv_parts",
+      "Thesis.Examples.gollnitz_twelve_counts"
+    ]
+  },
+  "source_overlaps": [],
+  "split_exposures": [
+    {
+      "exposes": "Thesis.feasible_initial_parts",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.unrestricted_iff",
+        "Thesis.Examples.unrestrictedEquiv_blocks",
+        "Thesis.Examples.unrestricted_count",
+        "Thesis.Examples.partitions_iff",
+        "Thesis.Examples.partitionsEquiv_parts",
+        "Thesis.Examples.partitionsEquiv_symm_val",
+        "Thesis.Examples.distinct_iff",
+        "Thesis.Examples.distinct_eight",
+        "Thesis.Examples.distinctEquiv_parts",
+        "Thesis.Examples.rogersRamanujan_iff",
+        "Thesis.Examples.rogersRamanujan_twelve",
+        "Thesis.Examples.rogersRamanujanEquiv_parts",
+        "Thesis.Examples.gollnitzGordon_iff",
+        "Thesis.Examples.gollnitzGordon_printed_feasibility",
+        "Thesis.Examples.gollnitzGordon_thirteen",
+        "Thesis.Examples.gollnitzGordonEquiv_parts",
+        "Thesis.Examples.schur_iff",
+        "Thesis.Examples.schur_feasible",
+        "Thesis.Examples.schurEquiv_parts",
+        "Thesis.Examples.gollnitz_iff",
+        "Thesis.Examples.gollnitz_twelve",
+        "Thesis.Examples.gollnitzEquiv_parts",
+        "Thesis.Examples.gollnitz_gap_only_partition",
+        "Thesis.Examples.gollnitz_no_initial_bound",
+        "Thesis.Examples.strictRatio_iff",
+        "Thesis.Examples.printedRatio_represents_iff",
+        "Thesis.Examples.three_halves_witness",
+        "Thesis.Examples.golden_sixteen",
+        "Thesis.Examples.multiple_iff",
+        "Thesis.Examples.printedRatio_nondecreasing",
+        "Thesis.Examples.printedRatio_class_iff",
+        "Thesis.Examples.printed_golden_sixteen",
+        "Thesis.Examples.strictRatioEquiv_parts",
+        "Thesis.Examples.multipleEquiv_parts",
+        "Thesis.Examples.distinct_row",
+        "Thesis.Examples.rogersRamanujan_first_at",
+        "Thesis.Examples.rogersRamanujan_first_row_iff",
+        "Thesis.Examples.rogersRamanujan_second_at",
+        "Thesis.Examples.rogersRamanujan_second_row_iff",
+        "Thesis.Examples.gollnitz_lhs",
+        "Thesis.Examples.gollnitz_row_iff",
+        "Thesis.Examples.gollnitz_twelve_counts"
+      ]
+    },
+    {
+      "exposes": "Thesis.Alladi.printed_counterexample",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.partitionsEquiv_parts",
+        "Thesis.Examples.partitionsEquiv_symm_val",
+        "Thesis.Examples.distinctEquiv_parts",
+        "Thesis.Examples.rogersRamanujanEquiv_parts",
+        "Thesis.Examples.gollnitzGordonEquiv_parts",
+        "Thesis.Examples.schurEquiv_parts",
+        "Thesis.Examples.gollnitzEquiv_parts",
+        "Thesis.Examples.gollnitz_gap_only_partition",
+        "Thesis.Examples.gollnitz_no_initial_bound",
+        "Thesis.Examples.printedRatio_nondecreasing",
+        "Thesis.Examples.printedRatio_class_iff",
+        "Thesis.Examples.printed_golden_sixteen",
+        "Thesis.Examples.strictRatioEquiv_parts",
+        "Thesis.Examples.multipleEquiv_parts",
+        "Thesis.Examples.distinct_row",
+        "Thesis.Examples.rogersRamanujan_first_at",
+        "Thesis.Examples.rogersRamanujan_first_row_iff",
+        "Thesis.Examples.rogersRamanujan_second_at",
+        "Thesis.Examples.rogersRamanujan_second_row_iff",
+        "Thesis.Examples.gollnitz_lhs",
+        "Thesis.Examples.gollnitz_row_iff",
+        "Thesis.Examples.gollnitz_twelve_counts"
+      ]
+    },
+    {
+      "exposes": "Thesis.Alladi.repaired_count",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.partitionsEquiv_parts",
+        "Thesis.Examples.partitionsEquiv_symm_val",
+        "Thesis.Examples.distinctEquiv_parts",
+        "Thesis.Examples.rogersRamanujanEquiv_parts",
+        "Thesis.Examples.gollnitzGordonEquiv_parts",
+        "Thesis.Examples.schurEquiv_parts",
+        "Thesis.Examples.gollnitzEquiv_parts",
+        "Thesis.Examples.gollnitz_gap_only_partition",
+        "Thesis.Examples.gollnitz_no_initial_bound",
+        "Thesis.Examples.printedRatio_nondecreasing",
+        "Thesis.Examples.printedRatio_class_iff",
+        "Thesis.Examples.printed_golden_sixteen",
+        "Thesis.Examples.strictRatioEquiv_parts",
+        "Thesis.Examples.multipleEquiv_parts",
+        "Thesis.Examples.distinct_row",
+        "Thesis.Examples.rogersRamanujan_first_at",
+        "Thesis.Examples.rogersRamanujan_first_row_iff",
+        "Thesis.Examples.rogersRamanujan_second_at",
+        "Thesis.Examples.rogersRamanujan_second_row_iff",
+        "Thesis.Examples.gollnitz_lhs",
+        "Thesis.Examples.gollnitz_row_iff",
+        "Thesis.Examples.gollnitz_twelve_counts"
+      ]
+    },
+    {
+      "exposes": "Thesis.Examples.alladi_lhs",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.partitionsEquiv_parts",
+        "Thesis.Examples.partitionsEquiv_symm_val",
+        "Thesis.Examples.distinctEquiv_parts",
+        "Thesis.Examples.rogersRamanujanEquiv_parts",
+        "Thesis.Examples.gollnitzGordonEquiv_parts",
+        "Thesis.Examples.schurEquiv_parts",
+        "Thesis.Examples.gollnitzEquiv_parts",
+        "Thesis.Examples.gollnitz_gap_only_partition",
+        "Thesis.Examples.gollnitz_no_initial_bound",
+        "Thesis.Examples.printedRatio_nondecreasing",
+        "Thesis.Examples.printedRatio_class_iff",
+        "Thesis.Examples.printed_golden_sixteen",
+        "Thesis.Examples.strictRatioEquiv_parts",
+        "Thesis.Examples.multipleEquiv_parts",
+        "Thesis.Examples.rogersRamanujan_first_at",
+        "Thesis.Examples.rogersRamanujan_second_at",
+        "Thesis.Examples.gollnitz_lhs",
+        "Thesis.Examples.gollnitz_row_iff",
+        "Thesis.Examples.gollnitz_twelve_counts"
+      ]
+    },
+    {
+      "exposes": "Thesis.Examples.alladi_row_at",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.Examples.partitionsEquiv_parts",
+        "Thesis.Examples.partitionsEquiv_symm_val",
+        "Thesis.Examples.distinctEquiv_parts",
+        "Thesis.Examples.rogersRamanujanEquiv_parts",
+        "Thesis.Examples.gollnitzGordonEquiv_parts",
+        "Thesis.Examples.schurEquiv_parts",
+        "Thesis.Examples.gollnitzEquiv_parts",
+        "Thesis.Examples.gollnitz_gap_only_partition",
+        "Thesis.Examples.gollnitz_no_initial_bound",
+        "Thesis.Examples.printedRatio_nondecreasing",
+        "Thesis.Examples.printedRatio_class_iff",
+        "Thesis.Examples.printed_golden_sixteen",
+        "Thesis.Examples.strictRatioEquiv_parts",
+        "Thesis.Examples.multipleEquiv_parts",
+        "Thesis.Examples.gollnitz_twelve_counts"
+      ]
+    }
+  ],
+  "tasks_sha256": "fb36a209cb97445922061b8a9a1e18819c78af0b1b823ee976add1bd6be1b4a4",
+  "omitted_proof_tasks": {
+    "Thesis.Examples.partitions_five": {
+      "reason": "The imported theorem has exactly the target statement.",
+      "imported_declaration": "Thesis.PartitionTheory.ascending_five",
+      "previous_export": "6f62481bf095b84613664989ceded71e700bf4a9"
+    }
+  }
+}

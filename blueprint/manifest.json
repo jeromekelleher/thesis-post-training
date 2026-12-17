@@ -1,0 +1,51 @@
+{
+  "comment": "Written by tools/build_blueprint.py --build. Do not edit.",
+  "inputs": {
+    "blueprint/requirements.txt": "30944a1eb9bb825725085a6f0c798d518c650c501ed414cfdda1b0df80628210",
+    "blueprint/src/extra_styles.css": "2a23f8062c8f914e10e80dccc64c6f07213ca24d79bcbb7197d636ea69ee6000",
+    "blueprint/src/generated/content.tex": "640e0c1d3a67802ab51c7d48879c02a32594466ab565e6ee40c4194822f674f9",
+    "blueprint/src/generated/macros.tex": "876e8b4d0d5042efce23ca25b6cbf120013bbbbfb07427851d563823fdfe5b74",
+    "blueprint/src/latexmkrc": "0ae81f066fc0a3f1124a6707f94dd02271d943488ebb3c939852c5be6384b794",
+    "blueprint/src/macros/common.tex": "abe860702c668001d85921d89ffeb1f8fe12e8aa37a0fd5705cb9c3ce42ad4a0",
+    "blueprint/src/macros/print.tex": "8813ad101c7ac888214f836b5e8906e883981ea46ecdfc380016f8c7ff26b093",
+    "blueprint/src/macros/web.tex": "ba967ac7eced8d214ca13fe2c8fd38dcd37bd1a747369f6d6c8a688800517936",
+    "blueprint/src/plastex.cfg": "b7d470501b1f96caf6c71ef3630b8ef4665639bcc468a4702f088c4841bbc74c",
+    "blueprint/src/print.tex": "658e65f183d3df28e6caf77df8e010b5d2c9fdf09793a854a152b62256d0a8cc",
+    "blueprint/src/templates/thesisstatus.jinja2s": "2ae64fc99759a4480216bfe3dd39e774a7160f9d688596598d9bddeaff57b288",
+    "blueprint/src/thesisstatus.py": "613889cd3ee0305a24c328c61374baf548a7a838f5634cd165aa1131cd4a123a",
+    "blueprint/src/web.tex": "def85e21965b8f27c14b9c0a095680793a145e88b85bf230519459d6c3afb035",
+    "lean/lakefile.toml": "948f5644e708677ad28029b43c8378a8b2b5647da67bb3c388951d9a02d15de4",
+    "tools/audit_blueprint.py": "ebedc0886022f1e747c85c4772c3631884c7d462d26c2d7666779c5bb70961fa",
+    "tools/blueprint_lean.py": "f68bb75374b6952d8390b6885515f2a96391281f63eb2b6e39091e2b5f294049",
+    "tools/blueprint_site.py": "56365525bfa697ee090894224548cce5f85baa7f435fb3c494a9f4f2ca473d60",
+    "tools/build_blueprint.py": "f2dfc52a933548b3b7155c3e6a5e8424f0ff60ff0eeb560629327d10e8b9018b",
+    "tools/package_extension.py": "126a3314e2cc6438878ee04833b73948086d59a3b91ad1e614d30e9b9c8d2e3d"
+  },
+  "environment": {
+    "python": "Python 3.12.3",
+    "uv": "uv 0.13.6 (x86_64-unknown-linux-gnu)",
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "network": "available"
+  },
+  "checks": [
+    "each of 123 source items appears in one chapter, with the generator's review state in its own heading and text",
+    "review states: 9 accepted, 97 unreviewed, 9 partial, 8 bounded, 0 still indexed",
+    "each item links to its own thesis spans and Lean declarations by name and address, and to nothing else outside the site, 233 of 233 declaration names with a link",
+    "8 items show a formalized mark, on the statement and on any proof, and no other item shows one",
+    "dependency graph: 152 inspected edges, equal to the inventory",
+    "candidate page: 51 uninspected references between items, equal to the inventory",
+    "156 nodes on the two graph pages have the colour and panel of their own state",
+    "882 links inside the site resolve to a page and anchor. External links were not requested",
+    "the local commit 702ccf5c40 holds 4 pinned thesis source files",
+    "the local commit 49979ed2b9 holds 50 audited Thesis Lean files",
+    "233 declaration links use the line numbers reported by Lean",
+    "PDF: 60 pages, no undefined references or missing characters in the LaTeX log"
+  ],
+  "outputs": {
+    "web": {
+      "files": 23,
+      "sha256": "e51937ad24ce10057da92fc84378833e907ec8549ed409bc6de7a78e2441bd2b"
+    },
+    "pdf": "6229aee9286a2a8e3186f47bacd0070029288c717d4862d149b935cdfc0a19ea"
+  }
+}

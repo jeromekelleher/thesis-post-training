@@ -1,0 +1,42 @@
+{
+  "purpose": "Move the enumeration branch, empty and stop lemmas from the RecGen listing to Thesis.IRC, so LexMin and the listing machine no longer import a generator.",
+  "before_revision": "dc93d822bdeb0b701923778d79966f86844ed024",
+  "author_review": null,
+  "review_note": "Author approvals in the batch manifests refer to the digests recorded there. This migration adds no approval.",
+  "files": {
+    "lean/Thesis/Algorithms/AccelGen.lean": {
+      "before": "7458f2e0986d85f06ec540bbb1ea71de667f1d400407108ca281fcc0b6a65c03",
+      "after": "be658da3c526e4dcb78ac7605aba6199ebc51655e9a67a4606b92fd123afee8a"
+    },
+    "lean/Thesis/Algorithms/LexMin.lean": {
+      "before": "8fa7e4b894a02982a3d36ae890f06c046d75d8c6c352092933eb5a81ac25ffbc",
+      "after": "cb5b9074d0eb4fe889ab97d3137e62a699da012c1b60967064e51076f5efd546"
+    },
+    "lean/Thesis/Algorithms/ListingMachine.lean": {
+      "before": "01de5769e805e435da423e586cebc082c74bff6344a5e8e8a356a22135e236bb",
+      "after": "1f2b76c657cc60e106d9064cb214a5d283a7e74197a75cd74c01776d0567a831"
+    },
+    "lean/Thesis/Algorithms/RecGen.lean": {
+      "before": "f4d946ac726f9a3481ec71a1683a5382ed5184bbdd44eaca5a67c2d22363a28c",
+      "after": "58c0d4ced59777739dc72eb11bb0f26a22f977e189552079ea1545750ebfc697"
+    },
+    "lean/Thesis/IRC/EnumerationSteps.lean": {
+      "before": null,
+      "after": "7da99620c898e32d8bda9ee6b2a3610f13abc4df7d23142c93ff44d758c32581"
+    }
+  },
+  "renamed": {
+    "Thesis.RecGen.recgen_ircs_branch": "Thesis.IRC.ircs_eq_append",
+    "Thesis.RecGen.recgen_ircs_empty": "Thesis.IRC.ircs_eq_nil",
+    "Thesis.RecGen.recgen_ircs_stop": "Thesis.IRC.ircs_eq_singleton"
+  },
+  "reproved": {
+    "Thesis.RecGen.recgen_ircs_branch": "Thesis.Algorithms.RecGen",
+    "Thesis.RecGen.recgen_ircs_empty": "Thesis.Algorithms.RecGen",
+    "Thesis.RecGen.recgen_ircs_stop": "Thesis.Algorithms.RecGen",
+    "Thesis.LexMin.greedy_first": "Thesis.Algorithms.LexMin",
+    "Thesis.Listing.ircs_push": "Thesis.Algorithms.ListingMachine",
+    "Thesis.Listing.ircs_stop": "Thesis.Algorithms.ListingMachine",
+    "Thesis.AccelGen.slide_run": "Thesis.Algorithms.AccelGen"
+  }
+}

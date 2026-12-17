@@ -1,9 +1,42 @@
 # Thesis post-training
 
-Phases 0 and 1 formalize three results from *Encoding Partitions as Ascending Compositions* and
-turn them into replayable Lean post-training records. The author-approved targets and source
-locations are in [the inventory](inventory/results.json). [LESSONS.md](LESSONS.md) reports the
-proofs, independent attempts, measured costs and remaining scope.
+The Lean project formalizes the mathematics, generators and operation counts in Chapters 3–5
+of *Encoding Partitions as Ascending Compositions*. The [chapter inventory](inventory/chapters.json)
+links each source passage to its formal result or bounded check. [DECISIONS.md](DECISIONS.md)
+collects the readings awaiting the author. [LESSONS.md](LESSONS.md) reports proof origins,
+independent checks and the available cost measurements.
+
+## Build the thesis
+
+Use elan and the committed Lake manifest. Mathlib and FormalPapers are pinned by commit.
+The two Rogers–Ramanujan rows use the latter's partition-cardinality theorems. The project
+audits transitive axioms across the compiled library. The cache preparation command fetches
+the Mathlib modules needed by the thesis and builds the external partition theorems.
+
+~~~sh
+python3 tools/prepare_cache.py
+cd lean
+lake build Thesis
+lake env lean -DwarningAsError=true CheckThesis.lean
+lake env lean -DwarningAsError=true CheckRogersRamanujan.lean
+~~~
+
+## Evidence and replay
+
+The [blueprint coverage report](blueprint/COVERAGE.md) distinguishes author review from proof
+coverage. The [draft errata](errata/ERRATA.md) link the source passages, counterexamples,
+repairs and decisions. The [dataset guide](datasets/DERIVED.md) describes the proof tasks,
+numeric questions, program records and public review traces.
+
+From the repository root, run the complete corpus validator after building the library.
+It replays the records against their pinned contexts. To rebuild the HTML and PDF, use the
+rendering dependencies in the [blueprint guide](blueprint/README.md).
+
+~~~sh
+python3 tools/validate_datasets.py
+python3 tools/build_blueprint.py --build --pdf
+python3 tools/build_blueprint.py --check
+~~~
 
 ## Reproduce the pilot
 
@@ -13,10 +46,10 @@ Use uv, Python 3.10+ and elan with `lean` and `lake` on PATH. From the repositor
 cd lean
 lake exe cache get Mathlib.Combinatorics.Enumerative.Partition.Basic \
   Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
-lake build
+lake build Thesis.Algorithms.RuleAscLog Thesis.IRC.Alladi
 cd ..
 uv run tools/check_pilot.py
-uv run tools/validate_datasets.py
+uv run tools/validate_datasets.py --pilot-only
 uv run tools/validate_datasets.py --check-current
 ```
 
@@ -118,4 +151,19 @@ proofs against their pinned source contexts.
 ```sh
 uv run tools/check_lexmin.py
 uv run tools/replay_algorithm.py lexmin --check-current
+```
+
+## Shared enumeration lemmas
+
+The enumeration branch, empty and stop lemmas moved from RecGen to
+[Thesis.IRC.EnumerationSteps](lean/Thesis/IRC/EnumerationSteps.lean). The
+[migration record](inventory/migrations/enumeration-steps.json) pins the digests of each
+changed file before and after the move. Batch manifests keep their historical digests.
+`--check-current` verifies the recorded source changes and the exact package-lock extension
+for the two Rogers–Ramanujan rows. It audits the current module against its imports and
+compares the compiled declarations with the earlier ones. To compare the whole library, run
+
+```sh
+uv run tools/test_source_migration.py
+uv run tools/source_migration.py
 ```

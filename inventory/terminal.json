@@ -1,0 +1,70 @@
+{
+  "source_revision": "702ccf5c40e862bd862f6e86bfa2a4d9200473c3",
+  "pre_edit_revision": "a132d939c35f7dd53c5bb3e94630e11816597a46",
+  "formal_revision": "87d090a54bb05dfd2c8c89111d435452c77115b5",
+  "split": "counting-development",
+  "statement_review": "pending author review",
+  "human_active_minutes": null,
+  "files": {
+    "lean/Thesis/Algorithms/LexMin.lean": "8fa7e4b894a02982a3d36ae890f06c046d75d8c6c352092933eb5a81ac25ffbc",
+    "lean/Thesis/Algorithms/RecGen.lean": "f4d946ac726f9a3481ec71a1683a5382ed5184bbdd44eaca5a67c2d22363a28c",
+    "lean/Thesis/Algorithms/RuleGen.lean": "0da1e53697ce15aac5ab4018cb3b1adc7ec67df746db42bd5720cc2fbdba277b",
+    "lean/Thesis/Generation/LexSucc.lean": "124d64a067c25cdbbb59039696ff82d80854bb66b2d86f4df14d6e7e6dc4341b",
+    "lean/Thesis/Generation/Terminal.lean": "e978281d8c78ce9b104777ac602ea8420705eb45d644a339078e110a6282651c",
+    "lean/Thesis/IRC/Basic.lean": "afe98fbecedfe4e05bbf9b9b802505456c7398bd61a90e65d02b2a1f040f95b0",
+    "lean/Thesis/IRC/Bijection.lean": "96c870f4a22f85f33582b1c65dd6db4393f247c20dbfe529f2d1e7657e717cd6",
+    "lean/Thesis/IRC/Counting.lean": "9407589189f1479f7313033a1e68e419a5d928f12a7fd654830c1b9201652924",
+    "lean/Thesis/IRC/Enumeration.lean": "fdd401e7e70bdbcf4cf4a5970dc6ba68dc66b124323e5909bd928b642e3e813f",
+    "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+    "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "thesis/girc/girc.tex": "94dd67696b643185586fc3dfdce5a77e5622d02e56a50e668dd9a9c14c3de85b"
+  },
+  "targets": {
+    "def-terminal-compositions": {
+      "file": "Thesis/Generation/Terminal.lean",
+      "declarations": [
+        "mem_terminals_iff"
+      ],
+      "reading": "A valid singleton is terminal. For a longer composition compare the last part with σ(a)+σ(σ(a)), where a is penultimate."
+    },
+    "def-nonterminal-compositions": {
+      "file": "Thesis/Generation/Terminal.lean",
+      "declarations": [
+        "mem_nonterminals_iff"
+      ],
+      "reading": "A valid nonsingleton is nonterminal when its last part is strictly below the terminal threshold."
+    },
+    "lem-nonterminal-lexmin-two-parts": {
+      "file": "Thesis/Generation/Terminal.lean",
+      "declarations": [
+        "lexmin_two_parts"
+      ],
+      "reading": "Use the corrected M(n,m). The first guard passes at m and the next one fails at σ(m)."
+    },
+    "the-nonterminal-lexsucc": {
+      "file": "Thesis/Generation/Terminal.lean",
+      "declarations": [
+        "nonterminal_lexsucc"
+      ],
+      "reading": "On a nonterminal composition the least replacement suffix has either the incremented penultimate part and the decremented last part, or their merged sum."
+    },
+    "the-ntirc": {
+      "file": "Thesis/Generation/Terminal.lean",
+      "declarations": [
+        "T_recurrence"
+      ],
+      "reading": "Use the singleton base first, then split by the minimum permitted first part. Monotonicity bounds all longer terminal compositions in the base case."
+    }
+  },
+  "task_roles": {
+    "source theorem or characterization": [
+      "mem_terminals_iff",
+      "mem_nonterminals_iff",
+      "lexmin_two_parts",
+      "nonterminal_lexsucc",
+      "T_recurrence"
+    ]
+  },
+  "fresh_attempt": null
+}

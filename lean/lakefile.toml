@@ -6,6 +6,12 @@ defaultTargets = ["Thesis"]
 autoImplicit = false
 warningAsError = true
 
+# Listed before mathlib: Lake resolves requirements last to first, so `lake exe cache` stays Mathlib's.
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "6fbdced1be1cb1154052f19f5ca64052e32dc819"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

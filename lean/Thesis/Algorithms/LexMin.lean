@@ -1,6 +1,6 @@
 module
 
-public import Thesis.Algorithms.RecGen
+public import Thesis.IRC.EnumerationSteps
 
 @[expose] public section
 
@@ -45,7 +45,7 @@ theorem greedy_first (σ : Nat → Nat) (hpos : ∀ x, 0 < x → 0 < σ x)
       have hg : greedy σ n m = m :: greedy σ (n - m) (σ m) := by
         conv_lhs => rw [greedy]
         rw [dite_eq_left this]
-      rw [RecGen.recgen_ircs_branch σ n m ⟨h0, h1⟩, hg, hr]
+      rw [ircs_eq_append σ n m ⟨h0, h1⟩, hg, hr]
       simp
     · have this : ¬(0 < m ∧ m + σ m ≤ n) := by
         intro ⟨a, b⟩
@@ -54,7 +54,7 @@ theorem greedy_first (σ : Nat → Nat) (hpos : ∀ x, 0 < x → 0 < σ x)
       have hg : greedy σ n m = [n] := by
         conv_lhs => rw [greedy]
         rw [dite_eq_right this]
-      rw [RecGen.recgen_ircs_stop σ hmono n m hm hmn hc, hg]
+      rw [ircs_eq_singleton σ hmono n m hm hmn hc, hg]
       exact ⟨[], rfl⟩
 
 /-- The sorted enumeration gives a reference minimum even when σ decreases. -/

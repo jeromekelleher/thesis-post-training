@@ -1,0 +1,206 @@
+{
+  "source_revision": "702ccf5c40e862bd862f6e86bfa2a4d9200473c3",
+  "pre_edit_revision": "a132d939c35f7dd53c5bb3e94630e11816597a46",
+  "formal_revision": "a891516a4437a4fa2545e407fb694f6c0035b067",
+  "split": "counting-development",
+  "statement_review": "pending author review",
+  "human_active_minutes": null,
+  "capture": "git-snapshot",
+  "files": {
+    "lean/Thesis/Algorithms/AccelGen.lean": "7458f2e0986d85f06ec540bbb1ea71de667f1d400407108ca281fcc0b6a65c03",
+    "lean/Thesis/Algorithms/AccelGenCost.lean": "f3c87986f32be3251123c71778339ecb7326b0ff59336707015114a0d38617cb",
+    "lean/Thesis/Algorithms/LexMin.lean": "8fa7e4b894a02982a3d36ae890f06c046d75d8c6c352092933eb5a81ac25ffbc",
+    "lean/Thesis/Algorithms/LexMinPrime.lean": "e1d7cd0bed93d9bf524611c1ac9dba7d2c26d12c70f3f9e3eb31fa173ff4bacf",
+    "lean/Thesis/Algorithms/ListingMachine.lean": "01de5769e805e435da423e586cebc082c74bff6344a5e8e8a356a22135e236bb",
+    "lean/Thesis/Algorithms/RecGen.lean": "f4d946ac726f9a3481ec71a1683a5382ed5184bbdd44eaca5a67c2d22363a28c",
+    "lean/Thesis/Algorithms/RuleGen.lean": "0da1e53697ce15aac5ab4018cb3b1adc7ec67df746db42bd5720cc2fbdba277b",
+    "lean/Thesis/Algorithms/RuleGenCorrect.lean": "b8fe4e61b06625f443f5516a1f4661465e6c507f53fff2d39c79c731cd795229",
+    "lean/Thesis/Algorithms/RuleGenCost.lean": "b2ce1d5a0e80a827bb39210ab29237e52b64b7b19b6795aa2d4bb540e3485b44",
+    "lean/Thesis/Generation/LexSucc.lean": "124d64a067c25cdbbb59039696ff82d80854bb66b2d86f4df14d6e7e6dc4341b",
+    "lean/Thesis/Generation/Terminal.lean": "e978281d8c78ce9b104777ac602ea8420705eb45d644a339078e110a6282651c",
+    "lean/Thesis/IRC/Basic.lean": "afe98fbecedfe4e05bbf9b9b802505456c7398bd61a90e65d02b2a1f040f95b0",
+    "lean/Thesis/IRC/Bijection.lean": "96c870f4a22f85f33582b1c65dd6db4393f247c20dbfe529f2d1e7657e717cd6",
+    "lean/Thesis/IRC/Counting.lean": "9407589189f1479f7313033a1e68e419a5d928f12a7fd654830c1b9201652924",
+    "lean/Thesis/IRC/Enumeration.lean": "fdd401e7e70bdbcf4cf4a5970dc6ba68dc66b124323e5909bd928b642e3e813f",
+    "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+    "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "thesis/girc/girc.tex": "94dd67696b643185586fc3dfdce5a77e5622d02e56a50e668dd9a9c14c3de85b"
+  },
+  "targets": {
+    "alg-lexmin'": {
+      "file": "Thesis/Algorithms/LexMinPrime.lean",
+      "declarations": [
+        "Thesis.LexMinPrime.run_exact"
+      ],
+      "reading": "Execute the two return paths of the fixed-buffer LexMin′ listing and count actual writes.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1552,
+          1575
+        ]
+      }
+    },
+    "the-alg-lexmin'-correctness": {
+      "file": "Thesis/Algorithms/LexMinPrime.lean",
+      "declarations": [
+        "Thesis.LexMinPrime.correct"
+      ],
+      "reading": "LexMin′ returns the lexicographically least admissible composition for every positive nondecreasing restriction and 1 ≤ m ≤ n.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1577,
+          1580
+        ]
+      }
+    },
+    "lem-lexmin-terminal-nonterminal": {
+      "file": "Thesis/Algorithms/LexMinPrime.lean",
+      "declarations": [
+        "Thesis.LexMinPrime.return_line"
+      ],
+      "reading": "The two return lines distinguish nonterminal and terminal minima.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1656,
+          1662
+        ]
+      }
+    },
+    "alg-accel-gen": {
+      "file": "Thesis/Algorithms/AccelGen.lean",
+      "declarations": [
+        "Thesis.AccelGen.run_exact"
+      ],
+      "reading": "Classify each visit of the actual accelerated generator by source line and retain its sorted sequence.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1704,
+          1735
+        ]
+      }
+    },
+    "the-alg-accel-gen-correctness": {
+      "file": "Thesis/Algorithms/AccelGen.lean",
+      "declarations": [
+        "Thesis.AccelGen.correct"
+      ],
+      "reading": "The accelerated generator terminates and visits the bounded admissible compositions exactly once in lexicographic order.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1737,
+          1741
+        ]
+      }
+    },
+    "lem-freq-alg-accel-gen-visit-v": {
+      "file": "Thesis/Algorithms/AccelGenCost.lean",
+      "declarations": [
+        "Thesis.AccelGen.freq_visit_nonterminal"
+      ],
+      "reading": "Line 18 visits each nonterminal composition once.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1830,
+          1847
+        ]
+      }
+    },
+    "lem-freq-alg-accel-gen-k=k-1": {
+      "file": "Thesis/Algorithms/AccelGenCost.lean",
+      "declarations": [
+        "Thesis.AccelGen.freq_decrement"
+      ],
+      "reading": "Line 6 occurs once per terminal composition.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1861,
+          1873
+        ]
+      }
+    },
+    "lem-freq-alg-accel-gen-k=k+1": {
+      "file": "Thesis/Algorithms/AccelGenCost.lean",
+      "declarations": [
+        "Thesis.AccelGen.freq_increment"
+      ],
+      "reading": "Line 12 occurs T−1 times by cursor balance.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1875,
+          1883
+        ]
+      }
+    },
+    "the-trs-alg-accel-gen": {
+      "file": "Thesis/Algorithms/AccelGenCost.lean",
+      "declarations": [
+        "Thesis.AccelGen.total_reads"
+      ],
+      "reading": "Each of the T outer iterations performs two indexed reads.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1894,
+          1900
+        ]
+      }
+    },
+    "the-tws-alg-accel-gen": {
+      "file": "Thesis/Algorithms/AccelGenCost.lean",
+      "declarations": [
+        "Thesis.AccelGen.total_writes"
+      ],
+      "reading": "The loop performs 2C−1 writes. Its two setup assignments give 2C+1 writes over the whole listing.",
+      "source": {
+        "path": "thesis/girc/girc.tex",
+        "lines": [
+          1902,
+          1916
+        ]
+      }
+    }
+  },
+  "task_roles": {
+    "source result": [
+      "Thesis.LexMinPrime.run_exact",
+      "Thesis.LexMinPrime.correct",
+      "Thesis.LexMinPrime.return_line",
+      "Thesis.AccelGen.run_exact",
+      "Thesis.AccelGen.correct",
+      "Thesis.AccelGen.freq_visit_nonterminal",
+      "Thesis.AccelGen.freq_decrement",
+      "Thesis.AccelGen.freq_increment",
+      "Thesis.AccelGen.total_reads",
+      "Thesis.AccelGen.total_writes"
+    ]
+  },
+  "source_overlaps": [],
+  "split_exposures": [
+    {
+      "exposes": "Thesis.feasible_initial_parts",
+      "split": "pilot",
+      "tasks": [
+        "Thesis.LexMinPrime.run_exact",
+        "Thesis.LexMinPrime.correct",
+        "Thesis.LexMinPrime.return_line",
+        "Thesis.AccelGen.run_exact",
+        "Thesis.AccelGen.correct",
+        "Thesis.AccelGen.freq_visit_nonterminal",
+        "Thesis.AccelGen.freq_decrement",
+        "Thesis.AccelGen.freq_increment",
+        "Thesis.AccelGen.total_reads",
+        "Thesis.AccelGen.total_writes"
+      ]
+    }
+  ],
+  "tasks_sha256": "ac91b9e0b5b930a2b60dde16379d2144cbc7f6acd1825c4e2f57a35cb0deb86e"
+}

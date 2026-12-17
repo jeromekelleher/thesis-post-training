@@ -1,0 +1,764 @@
+{
+  "comment": [
+    "Curated links used by tools/build_blueprint.py.",
+    "Each entry ties a candidate in PLAN.md to thesis lines and source IDs. `text` is the candidate text that was annotated. If PLAN.md changes it, the generator stops until someone has read the new text and updated the entry. An entry with a `part` annotates one passage of a candidate that covers several.",
+    "`decision.text` is the complete ledger text. The generator stops if the ledger differs, and takes the outcome from the verb in that text.",
+    "`open_questions` is keyed by the Source cell of DECISIONS.md. A row can also name source IDs in backticks. `outside_approval` maps a source ID to the reason why the question does not concern what the author approved."
+  ],
+  "entries": [
+    {
+      "id": "alladi-row",
+      "plan_item": 1,
+      "text": "the formula `C(n,2) − C(n,1) + C(n,3)` should be `C(n,1) − C(n,2) + C(n,3)`.",
+      "part": "Alladi row",
+      "kind": "false formula",
+      "items": [
+        "tab-enumerative-dualities/alladi"
+      ],
+      "locations": [
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1189,
+            1195
+          ],
+          "contains": "$\\nirc(n, 2) - \\nirc(n, 1) + \\nirc(n,3)$"
+        }
+      ],
+      "decision": {
+        "file": "inventory/results.json",
+        "path": [
+          "results",
+          "tab-enumerative-dualities/alladi",
+          "review"
+        ],
+        "text": "Author approved the mathematical target on 2026-12-14.",
+        "scope": "This approves the repaired counting expression. It does not cover the Göllnitz row or the partition identity cited from the literature."
+      },
+      "open_question": "Chapter 3 identity table"
+    },
+    {
+      "id": "gollnitz-row",
+      "plan_item": 1,
+      "text": "For the Göllnitz row the candidate is `C(n,2) − C(n,3) + C(n,4)`.",
+      "part": "Göllnitz row",
+      "kind": "false formula",
+      "items": [
+        "tab-enumerative-dualities/gollnitz-big"
+      ],
+      "locations": [
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1198,
+            1201
+          ],
+          "contains": "$\\nirc(n, 3) - \\nirc(n, 2) + \\nirc(n,4)$"
+        }
+      ],
+      "open_question": "Chapter 3 identity table"
+    },
+    {
+      "id": "multiplicative-restriction",
+      "plan_item": 2,
+      "text": "Multiplicative restriction σ(x) = ⌈γx⌉ + [⌈γ⌉ = γ] fails for non-integer rational γ when γx ∈ ℤ (γ = 3/2, x = 2). The correct form is σ(x) = ⌊γx⌋ + 1.",
+      "kind": "false formula",
+      "items": [
+        "example/multiplicative"
+      ],
+      "locations": [
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            764,
+            769
+          ],
+          "contains": "\\interrf(x) = \\lceil\\gamma x \\rceil +"
+        }
+      ]
+    },
+    {
+      "id": "gollnitz-gordon-feasibility",
+      "plan_item": 3,
+      "text": "In the Göllnitz–Gordon feasibility example, the \"or x = n\" case is dropped.",
+      "kind": "missing case",
+      "items": [
+        "example/gollnitz-gordon"
+      ],
+      "locations": [
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            652,
+            656
+          ],
+          "contains": "$x$ is a feasible initial part for $n$ and $\\interrf$ if $2x + 2 +"
+        }
+      ]
+    },
+    {
+      "id": "lexicographic-order-bound",
+      "plan_item": 4,
+      "text": "The author approved the following correction to Definition 4.1. The first differing index may be the last common position, so the bound should be `t ≤ min(k,l)`. Recursion on the tails also requires equal heads. For example, [1,2] precedes [3] among unrestricted compositions of 3. LexMin uses this reading through Lean's `List.Lex (<)`. Positive parts prevent a proper-prefix tie at equal total. `Thesis.LexSucc.lt_iff_first_difference` proves equivalence with the corrected indexed definition for compositions of the same total.",
+      "kind": "false statement",
+      "items": [
+        "def-lexicographic-order"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            81,
+            88
+          ],
+          "contains": "exists some $t < \\mathit{min}(k, l)$"
+        }
+      ],
+      "decision": {
+        "file": "inventory/lexmin.json",
+        "path": [
+          "author_review",
+          "order_convention"
+        ],
+        "text": "The author approved erratum 4 for Definition 4.1: the first differing index may include the last common position, and comparison of tails requires equal heads.",
+        "scope": "This covers the corrected bound and the equal-head condition on tails."
+      }
+    },
+    {
+      "id": "penultimate-witness",
+      "plan_item": 5,
+      "text": "Lemma 4.1, proof, p. 82. The author approved correcting the printed witness from `a_{k−1} + a_{k+1}` to `a_{k−1} + a_k`. The input ends at `a_k`, and the corrected sum merges the last two parts as used later in the proof. [Thesis proof](thesis/girc/girc.tex#L604-L616)",
+      "kind": "wrong index in a proof",
+      "items": [
+        "lem-a_k-1-can-be-increased"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            607,
+            609
+          ],
+          "contains": "\\singletonSequence{a_{k - 1} + a_{k +"
+        }
+      ],
+      "decision": {
+        "file": "inventory/lexsucc.json",
+        "path": [
+          "author_review",
+          "witness_correction"
+        ],
+        "text": "The author approved replacing a_{k+1} with a_k in the proof of Lemma 4.1. The witness merges the last two parts into a_{k−1} + a_k.",
+        "scope": "This covers the printed witness in the proof. The lemma statement is unchanged."
+      }
+    },
+    {
+      "id": "two-part-minimum",
+      "plan_item": 6,
+      "text": "lem-nonterminal-lexmin-two-parts: `M(m,m)` should be `M(n,m)`.",
+      "kind": "wrong argument",
+      "items": [
+        "lem-nonterminal-lexmin-two-parts"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1341,
+            1341
+          ],
+          "contains": "$\\lexmin(m, m) =\\twoPartSequence{m}{n - m}$"
+        },
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1352,
+            1353
+          ],
+          "contains": "$\\lexmin(m, m) ="
+        }
+      ],
+      "open_question": "Chapter 4, two-part minimum and terminal recurrence"
+    },
+    {
+      "id": "rec-desc-average",
+      "plan_item": 7,
+      "text": "cor-alg-rec-desc-cat: `1 + p(n)/p(n−1)` should be `1 + p(n−1)/p(n)`.",
+      "kind": "inverted fraction in a proof",
+      "items": [
+        "cor-alg-rec-desc-cat"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            751,
+            757
+          ],
+          "contains": "\\nump(n) / \\nump(n - 1)$"
+        }
+      ]
+    },
+    {
+      "id": "floor-inequality",
+      "plan_item": 8,
+      "text": "lem-mx-leq-n…: the inequality `n/m ≤ ⌊n/m⌋` is the wrong way round.",
+      "kind": "reversed inequality in a proof",
+      "items": [
+        "lem-mx-leq-n-implies-x-leq-n-over-m"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1996,
+            1999
+          ],
+          "contains": "$n / m \\leq \\floor{n / m}$"
+        }
+      ]
+    },
+    {
+      "id": "rule-desc-index",
+      "plan_item": 9,
+      "text": "RuleDesc listing: `d_q` should be `d_k`.",
+      "part": "RuleDesc listing",
+      "kind": "wrong index in a listing",
+      "items": [
+        "alg-rule-desc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1456,
+            1459
+          ],
+          "contains": "\\STATE $m \\leftarrow d_q$"
+        }
+      ]
+    },
+    {
+      "id": "terminal-count-citation",
+      "plan_item": 9,
+      "text": "the-ntac-iter's proof cites itself instead of the-ntirc.",
+      "part": "citation in the proof of the-ntac-iter",
+      "kind": "bad cross-reference",
+      "items": [
+        "the-ntac-iter"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            2047,
+            2048
+          ],
+          "contains": "\\theoremRef{the-ntac-iter}"
+        }
+      ]
+    },
+    {
+      "id": "terminal-recurrence-proof",
+      "plan_item": 10,
+      "text": "the-ntirc only argues about 2-part compositions.",
+      "part": "proof of the-ntirc",
+      "kind": "gap in a proof",
+      "items": [
+        "the-ntirc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1452,
+            1463
+          ],
+          "contains": "Suppose $a_1a_2 \\in \\sirc(n,m)$"
+        }
+      ],
+      "open_question": "Chapter 4, two-part minimum and terminal recurrence"
+    },
+    {
+      "id": "terminal-count-induction",
+      "plan_item": 10,
+      "text": "The induction ranges in the-ntac are `3 < n'` (it should be `≤`), with implicit side conditions.",
+      "part": "induction range in the proof of the-ntac",
+      "kind": "gap in a proof",
+      "items": [
+        "the-ntac"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            2176,
+            2181
+          ],
+          "contains": "for all $3 < n' < n$"
+        }
+      ]
+    },
+    {
+      "id": "two-term-boundary",
+      "plan_item": 11,
+      "text": "Theorem 3.4 prints the two-term step for m ≤ n. The author confirmed the step for positive m < n, with the separate diagonal value C(n,n)=1. At m=n the two recursive terms both vanish.",
+      "kind": "boundary case",
+      "items": [
+        "the-nirc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1001,
+            1009
+          ],
+          "contains": "For all positive integers $m \\leq n$ and all functions"
+        }
+      ],
+      "decision": {
+        "file": "inventory/counting.json",
+        "path": [
+          "targets",
+          "the-nirc",
+          "boundary_decision"
+        ],
+        "text": "Author approved the strict step for 0 < m < n on 2026-12-15. At m = n > 0 the singleton is the separate base case. Applying the printed step there would give 1 = 0.",
+        "scope": "This covers the strict range of the recursive step and the separate diagonal value."
+      }
+    },
+    {
+      "id": "recgen-invocation-cost",
+      "plan_item": 12,
+      "text": "Theorem 4.3, proof, lines 507–509 of `girc.tex`. The author approved clarifying “The cost of each invocation of RecGen is constant”. Count each invocation once. An invocation can run several iterations, and each successful iteration can be charged to the child it starts. This gives constant amortised generation work per output.",
+      "kind": "clarification",
+      "items": [
+        "the-rec-gen-cat"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            507,
+            509
+          ],
+          "contains": "The cost of each invocation of \\recGen\\ is"
+        }
+      ],
+      "decision": {
+        "file": "inventory/recgen-cost.json",
+        "path": [
+          "author_review",
+          "wording"
+        ],
+        "text": "The author requested the charging clarification in the thesis errata list (PLAN.md).",
+        "scope": "This records a request for the clarification. No approval of the final wording is recorded."
+      }
+    },
+    {
+      "id": "rule-asc-write-total",
+      "plan_passage": {
+        "from": "RuleAsc at n=12 is the calibration case.",
+        "to": "review the caption discrepancy."
+      },
+      "text": "RuleAsc at n=12 is the calibration case. Its tape contains 155 write marks, including two initialization writes. The theorem gives 2p(12)−1 = 153 charged writes. The figure prints 154. Record all three observations and review the caption discrepancy.",
+      "kind": "figure total",
+      "items": [
+        "the-tws-alg-rule-asc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1758,
+            1759
+          ],
+          "contains": "\\readwriteformat{Write} \\totalFormat{154}"
+        }
+      ]
+    }
+  ],
+  "open_questions": {
+    "Chapter 4, RuleGen array counts, pp. 91–92": {
+      "items": [
+        "lem-freq-alg-rule-gen-k=k-1",
+        "lem-freq-alg-rule-gen-k=k+1",
+        "the-trs-alg-rule-gen",
+        "the-tws-alg-rule-gen"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1067,
+            1083
+          ],
+          "contains": "\\begin{totalReadsTheorem}{alg-rule-gen}"
+        }
+      ]
+    },
+    "Chapter 4, RuleGen proof and read-count proof": {
+      "items": [
+        "the-alg-rule-gen-correctness",
+        "the-trs-alg-rule-gen"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1002,
+            1004
+          ],
+          "contains": "$\\nirc(n, m)$ in lexicographic order"
+        },
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1071,
+            1072
+          ],
+          "contains": "$\\trs{alg-rule-gen}(n) = 2\\nirc(n, m)$"
+        }
+      ]
+    },
+    "Chapter 4, two-part minimum and terminal recurrence": {
+      "items": [
+        "lem-nonterminal-lexmin-two-parts",
+        "the-ntirc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1337,
+            1342
+          ],
+          "contains": "\\lexmin(m, m)"
+        },
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1438,
+            1445
+          ],
+          "contains": "\\label{the-ntirc}"
+        }
+      ]
+    },
+    "Chapter 4, prose following the terminal recurrence": {
+      "items": [
+        "def-terminal-compositions",
+        "def-nonterminal-compositions",
+        "the-ntirc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1469,
+            1479
+          ],
+          "contains": "the number of nonterminal partitions of $n$ is given by"
+        }
+      ]
+    },
+    "Chapter 3 identity table": {
+      "items": [
+        "tab-enumerative-dualities/alladi",
+        "tab-enumerative-dualities/gollnitz-big",
+        "tab-enumerative-dualities/odd-no-repeat",
+        "tab-enumerative-dualities/rogers-ramanujan-1",
+        "tab-enumerative-dualities/rogers-ramanujan-2"
+      ],
+      "locations": [
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1198,
+            1201
+          ],
+          "contains": "A056970"
+        },
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1158,
+            1160
+          ],
+          "contains": "A006950"
+        },
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1144,
+            1146
+          ],
+          "contains": "A003114"
+        },
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1147,
+            1149
+          ],
+          "contains": "A003106"
+        }
+      ]
+    },
+    "Chapter 4, accelerated generation": {
+      "items": [
+        "alg-accel-gen",
+        "the-trs-alg-accel-gen"
+      ],
+      "locations": [
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1484,
+            1488
+          ],
+          "contains": "to reduce the number of read operations required to exactly"
+        },
+        {
+          "file": "thesis/girc/girc.tex",
+          "lines": [
+            1689,
+            1692
+          ],
+          "contains": "computing $\\lexmin(a_{k - 1} + a_k, a_{k - 1})$ as we did in"
+        }
+      ]
+    },
+    "Chapter 5, terminal-partition identities": {
+      "items": [
+        "the-ntac-iter",
+        "lem-ascending-tail-ones",
+        "the-ntac"
+      ]
+    },
+    "Chapter 5, floor sum": {
+      "items": [
+        "the-ak-pn"
+      ]
+    },
+    "Chapter 3, Tabulate complexity": {
+      "items": [
+        "tabulate-complexity"
+      ]
+    },
+    "Chapter 5, RecAsc and RecDesc": {
+      "items": [
+        "alg-rec-asc",
+        "the-ti-alg-rec-asc",
+        "alg-rec-desc",
+        "lem-ti-alg-rec-desc-ndcf",
+        "the-ti-alg-rec-desc",
+        "cor-alg-rec-desc-cat",
+        "cor-ai-alg-rec-desc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            285,
+            299
+          ],
+          "contains": "\\begin{algorithm}[t]"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            336,
+            338
+          ],
+          "contains": "\\begin{theorem}\\label{the-ti-alg-rec-asc}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            454,
+            471
+          ],
+          "contains": "\\begin{algorithm}[t]"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            583,
+            589
+          ],
+          "contains": "\\begin{lemma}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            691,
+            693
+          ],
+          "contains": "\\begin{theorem}\\label{the-ti-alg-rec-desc}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            747,
+            749
+          ],
+          "contains": "\\begin{corollary}\\label{cor-alg-rec-desc-cat}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            767,
+            773
+          ],
+          "contains": "\\begin{corollary}\\label{cor-ai-alg-rec-desc}"
+        }
+      ]
+    },
+    "Chapter 5, RuleDesc": {
+      "items": [
+        "alg-rule-desc",
+        "lem-freq-alg-rule-desc-k=k-1",
+        "lem-freq-alg-rule-desc-k=k+1",
+        "the-tws-alg-rule-desc",
+        "eqn-sum-pn-m-n'"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1446,
+            1472
+          ],
+          "contains": "\\begin{algorithm}[t]"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1532,
+            1551
+          ],
+          "contains": "\\begin{lineFrequencyLemma}{alg-rule-desc}{k=k-1}{n}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1561,
+            1573
+          ],
+          "contains": "\\begin{lineFrequencyLemma}{alg-rule-desc}{k=k+1}{n}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1594,
+            1609
+          ],
+          "contains": "\\begin{totalWritesTheorem}[\\sdc(n)]{alg-rule-desc}{n}{\\twsAlgRuleDesc}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            1635,
+            1645
+          ],
+          "contains": "\\begin{equation}\\label{eqn-sum-pn-m-n'}"
+        }
+      ]
+    },
+    "Chapter 5, AccelAsc and AccelDesc": {
+      "items": [
+        "alg-accel-asc",
+        "the-tws-alg-accel-asc",
+        "alg-accel-desc",
+        "the-trs-alg-accel-desc",
+        "the-tws-alg-accel-desc"
+      ],
+      "locations": [
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            2292,
+            2321
+          ],
+          "contains": "\\begin{algorithm}[t]"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            2461,
+            2474
+          ],
+          "contains": "\\begin{totalWritesTheorem}[\\sac(n)]{alg-accel-asc}{n}{\\twsAlgAccelAsc}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            2583,
+            2622
+          ],
+          "contains": "\\begin{algorithm}[!t]"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            2700,
+            2710
+          ],
+          "contains": "\\begin{totalReadsTheorem}[\\sdc(n)]{alg-accel-desc}{n}{\\trsAlgAccelDesc}"
+        },
+        {
+          "file": "thesis/gap/gap.tex",
+          "lines": [
+            2713,
+            2727
+          ],
+          "contains": "\\begin{totalWritesTheorem}[\\sdc(n)]{alg-accel-desc}{n}{\\twsAlgAccelDesc}"
+        }
+      ]
+    },
+    "Chapter 3, worked examples": {
+      "items": [
+        "example/multiplicative",
+        "example/gollnitz-gordon",
+        "example/gollnitz",
+        "tab-enumerative-dualities/gollnitz-big"
+      ],
+      "locations": [
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            730,
+            795
+          ],
+          "contains": "\\subsubsection{Multiplicative Restrictions}"
+        },
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            618,
+            661
+          ],
+          "contains": "\\subsubsection{Conditional Restrictions on Partitions}"
+        },
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            667,
+            672
+          ],
+          "contains": "\\Gollnitz's Big Theorem~\\cite{alladi-gollnitz} is concerned with"
+        },
+        {
+          "file": "thesis/irc/irc.tex",
+          "lines": [
+            1198,
+            1201
+          ],
+          "contains": "$x +6 + \\iverson{x\\congruent{0, 1, 3}{6}}$ &"
+        }
+      ]
+    }
+  }
+}

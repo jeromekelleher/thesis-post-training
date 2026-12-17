@@ -1,6 +1,6 @@
 module
 
-public import Thesis.IRC.Enumeration
+public import Thesis.IRC.EnumerationSteps
 
 @[expose] public section
 
@@ -42,34 +42,20 @@ def run : Step → List Nat → List Nat → Option (List Nat × List (List Nat)
         | none => none
         | some (buffer, second) => some (buffer, first ++ second)
 
+/-! The enumeration steps now live in `Thesis.IRC`. These names keep their original statements. -/
+
 theorem recgen_ircs_branch (σ : Nat → Nat) (n m : Nat) (h : 0 < m ∧ m < n) :
     ircs σ n m =
-      (ircs σ (n - m) (σ m)).map (m :: ·) ++ ircs σ n (m + 1) := by
-  rw [ircs]
-  simp [h.1, h.2]
+      (ircs σ (n - m) (σ m)).map (m :: ·) ++ ircs σ n (m + 1) := ircs_eq_append σ n m h
 
 theorem recgen_ircs_empty (σ : Nat → Nat) (n m : Nat) (h : n < m) :
-    ircs σ n m = [] := by
-  rw [ircs]
-  simp [show ¬(0 < m ∧ m < n) by omega, show ¬(0 < m ∧ m = n) by omega]
+    ircs σ n m = [] := ircs_eq_nil σ n m h
 
 theorem recgen_ircs_stop (σ : Nat → Nat)
     (hmono : ∀ a b, 0 < a → a ≤ b → σ a ≤ σ b)
     (n m : Nat) (hm : 0 < m) (hmn : m ≤ n)
     (h : ¬(0 < m ∧ m < n ∧ m + σ m ≤ n)) :
-    ircs σ n m = [[n]] := by
-  by_cases hlt : m < n
-  · have hs : n - m < σ m := by omega
-    have hstep : σ m ≤ σ (m + 1) := hmono m (m + 1) hm (by omega)
-    have ih : ircs σ n (m + 1) = [[n]] :=
-      recgen_ircs_stop σ hmono n (m + 1) (by omega) (by omega) (by omega)
-    rw [recgen_ircs_branch σ n m ⟨hm, hlt⟩]
-    simp [recgen_ircs_empty σ (n - m) (σ m) hs, ih]
-  · have heq : m = n := by omega
-    subst n
-    rw [ircs]
-    simp [hm]
-termination_by n - m
+    ircs σ n m = [[n]] := ircs_eq_singleton σ hmono n m hm hmn h
 
 theorem run_correct (σ : Nat → Nat)
     (hpos : ∀ k, 0 < k → 0 < σ k)

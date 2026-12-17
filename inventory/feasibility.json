@@ -1,0 +1,82 @@
+{
+  "source_revision": "702ccf5c40e862bd862f6e86bfa2a4d9200473c3",
+  "pre_edit_revision": "a132d939c35f7dd53c5bb3e94630e11816597a46",
+  "formal_revision": "87d090a54bb05dfd2c8c89111d435452c77115b5",
+  "split": "counting-development",
+  "statement_review": "pending author review",
+  "human_active_minutes": null,
+  "files": {
+    "lean/Thesis/IRC/Basic.lean": "afe98fbecedfe4e05bbf9b9b802505456c7398bd61a90e65d02b2a1f040f95b0",
+    "lean/Thesis/IRC/Bijection.lean": "96c870f4a22f85f33582b1c65dd6db4393f247c20dbfe529f2d1e7657e717cd6",
+    "lean/Thesis/IRC/Enumeration.lean": "fdd401e7e70bdbcf4cf4a5970dc6ba68dc66b124323e5909bd928b642e3e813f",
+    "lean/Thesis/IRC/Feasibility.lean": "490a2a1d43167a24c3f3060f7b41de3a76ffde359fab08f491fc6b298da9b8f9",
+    "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+    "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "thesis/girc/girc.tex": "94dd67696b643185586fc3dfdce5a77e5622d02e56a50e668dd9a9c14c3de85b",
+    "thesis/irc/irc.tex": "cd877b8138146bafc8d8c11ba60479b81130548b9e2f60ecd0043fcff78cfd9b"
+  },
+  "targets": {
+    "def-composition": {
+      "file": "Thesis/IRC/Feasibility.lean",
+      "declarations": [
+        "isIRC_iff_composition"
+      ],
+      "reading": "A composition is nonempty, has positive parts and has the given total. The restricted predicate adds the adjacent inequalities."
+    },
+    "lem-x-feasible-forward": {
+      "file": "Thesis/IRC/Feasibility.lean",
+      "declarations": [
+        "feasible_forward"
+      ],
+      "reading": "For x<n a feasible first part has a successor part, implying x+σ(x) ≤ n."
+    },
+    "lem-x-feasible-backward": {
+      "file": "Thesis/IRC/Feasibility.lean",
+      "declarations": [
+        "feasible_backward"
+      ],
+      "reading": "For x>0, x+σ(x) ≤ n supplies a feasible first part."
+    },
+    "lem-conditional-restriction-functions-nondecreasing": {
+      "file": "Thesis/IRC/Feasibility.lean",
+      "declarations": [
+        "conditional_nondecreasing"
+      ],
+      "reading": "Adding a zero-or-one predicate to a strictly increasing integer function produces a nondecreasing function on positive inputs."
+    },
+    "the-contiguity-of-feasible-initial-parts": {
+      "file": "Thesis/IRC/Feasibility.lean",
+      "declarations": [
+        "contiguity"
+      ],
+      "reading": "If x+σ(x)>n, every larger y also has y+σ(y)>n under monotonicity."
+    },
+    "cor-nondecreasing-n-feasible": {
+      "file": "Thesis/IRC/Feasibility.lean",
+      "declarations": [
+        "only_singleton"
+      ],
+      "reading": "For 1 ≤ m ≤ n with m+σ(m)>n, the bounded set contains only [n]."
+    },
+    "def-generate": {
+      "file": "Thesis/IRC/Feasibility.lean",
+      "declarations": [
+        "generates_iff_counts"
+      ],
+      "reading": "A generated set has exactly one visit per member and zero per nonmember. The definition imposes no order."
+    }
+  },
+  "task_roles": {
+    "source theorem or characterization": [
+      "isIRC_iff_composition",
+      "feasible_forward",
+      "feasible_backward",
+      "conditional_nondecreasing",
+      "contiguity",
+      "only_singleton",
+      "generates_iff_counts"
+    ]
+  },
+  "fresh_attempt": null
+}

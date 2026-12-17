@@ -1,0 +1,620 @@
+{
+  "comment": "Written by tools/pin_approvals.py from git history. Each entry records what one approval covered: the digest of the reading, the coverage text, and digests of the Lean statements that the ledger listed, with the Thesis definitions they use. `compiled` holds digests of what those statements elaborated to at the same revision, including every Thesis constant behind them. Lean and Mathlib constants are covered by name and by the package lock. The blueprint withdraws an approval whose text or meaning has changed, and limits one with no `compiled` entry.",
+  "approvals": [
+    {
+      "batch": "counting",
+      "target": "the-nirc",
+      "outcome": "approved",
+      "recorded_in": "910b7742692265f96c467db9f72a4d23e2d93e4b",
+      "reviewed_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "reading_sha256": "bbe2f07da3a89b085725356f47474dafd4c48ae1b88a6173e73b2d0a39d2323d",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "statements": {
+        "Thesis.IRC.C_two_term": "96206536ad38a33df090ae2aaf13ee1c1cf5d5044b3a9a1b669c161cd93606dc",
+        "Thesis.IRC.C_diagonal": "b3e854a176b3486f595b30407f65f096e884e5db708c7ad3a6de6705644a9f07",
+        "Thesis.IRC.C_above": "35f58d4204db4072eb7d9a35fb87d352fb73ae9a80b674403615e963c458c96d",
+        "Thesis.IRC.counter_eq_C": "535c1b8f46425b8fff1b8e5225f02a839a1a1b7db26ff996ce10de2231dfafb7"
+      },
+      "definitions": {
+        "Thesis.IRC.C": "99943faf3cd0b8b46c3d19c0d3e7128770f1897b40756cd1d5ac90bcebb838dd",
+        "Thesis.IRC.counter": "4c4acf77c9b407ce6bad43e013bc3d13b7ed3bb4d9a141630337264491668327",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b"
+      },
+      "compiled": {
+        "sources_sha256": "718e681d81095d11f6aa18e09dbec93ed296927c670a0d33a0d201c6faf23425",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.IRC.C_two_term": "8a7c78ad67d177ab073df35c47fe03ac2b7a00b751d09629c2bcb9f2e755068b",
+          "Thesis.IRC.C_diagonal": "3ac5159f5b8d179daf95f6885e9bc30023eee3bfd36c040b79c4f0dac7a2928b",
+          "Thesis.IRC.C_above": "0826dbb08446f2d0a90f697f26d3f678b0976ec6f9ccc2b70571861d135accaf",
+          "Thesis.IRC.counter_eq_C": "bb4453106cda532b9c9ebe785700b8a50f23d874ec112b7724924c52237dc643"
+        }
+      }
+    },
+    {
+      "batch": "counting",
+      "target": "the-nirc-sum",
+      "outcome": "approved",
+      "recorded_in": "910b7742692265f96c467db9f72a4d23e2d93e4b",
+      "reviewed_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "reading_sha256": "8caaf2f9a2620f0929264b5f3f137fb5e850c983d1980541eb4e672e506cf0d7",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "statements": {
+        "Thesis.IRC.C_sum": "0bd8e9470a93a979baa976e34b650cb52211770878ee2556bb68c872fac91c19"
+      },
+      "definitions": {
+        "Thesis.IRC.C": "99943faf3cd0b8b46c3d19c0d3e7128770f1897b40756cd1d5ac90bcebb838dd",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b"
+      },
+      "compiled": {
+        "sources_sha256": "718e681d81095d11f6aa18e09dbec93ed296927c670a0d33a0d201c6faf23425",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.IRC.C_sum": "028d1c0d21ca42e8500a7938fa10b3653e4f1fc29175b01855beb721abb78e04"
+        }
+      }
+    },
+    {
+      "batch": "counting",
+      "target": "the-rec-gen-correctness",
+      "outcome": "approved",
+      "recorded_in": "910b7742692265f96c467db9f72a4d23e2d93e4b",
+      "reviewed_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "reading_sha256": "bf3481607e157a4fcb42d9b62227aa25e8eb2406633880ec3905b80d16cb15e7",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "statements": {
+        "Thesis.RecGen.run_correct": "6b73761d25e9610e883d684be595175d34ab55e2a1ef2e75070c95ebc1c9dbc7",
+        "Thesis.RecGen.correct": "779f5bd692d14d75797dcf382dc31620dc22301c1e1ebd55a41c35e0d0dd2d8a"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388",
+        "Thesis.RecGen.Step": "ac88a997292cb51c17850c0eeceeec9eaa2013446c0e3b366303364326407e8d",
+        "Thesis.RecGen.program": "b577e2b341c0ef53fe28b6e246a93921ba8159089d94143f66a881823f0dca36",
+        "Thesis.RecGen.run": "d6efdbecba3f579a3612f4617da29cbdab4896ff02fa25c0da48a3746128ce04",
+        "Thesis.RecGen.visits": "52649c162f8a643e38ed8d3736960a6ba9ab25f9c3afbc8bda8e7a3d6aae385f"
+      },
+      "compiled": {
+        "sources_sha256": "e9ebb968a28016f81fca1c553787e7adc01ffe97ec2535423a23cae52654e23b",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.RecGen.run_correct": "1a9beb5af32ecf60a366fb89b99e9ae9f4968c24e9bf1f5ee364e7d1ebd59424",
+          "Thesis.RecGen.correct": "7f242f433db853759b239ac870494470f2f194542e4bfacb73214fcc2a3e835e"
+        }
+      }
+    },
+    {
+      "batch": "counting",
+      "target": "the-sirc-bijection",
+      "outcome": "approved",
+      "recorded_in": "910b7742692265f96c467db9f72a4d23e2d93e4b",
+      "reviewed_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "reading_sha256": "ae976b022d6bd9a3e5734492c01603c902aef48ac778fa0c6d5a659a1056f0b8",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "2f8b3b8070cbe3696538a8e77cb58c65d5588e0e",
+      "statements": {
+        "Thesis.IRC.fundamental_bijection": "c2ad645a080d14c188532179ac9f5fe1dbedc306a3973af5ff394b1c63abe506",
+        "Thesis.IRC.fundamental_image": "787fe6eeb02f81fc3b810455ed4e54c71fa9955f5ce703fbe3a2db1c507df581"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388"
+      },
+      "compiled": {
+        "sources_sha256": "1441aea7941b6c0f721370b63a6c6400b85919f191692ecc5174c6030bfe8e33",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.IRC.fundamental_bijection": "449de65519dd8d4a019544992dcc327d8ec72d0a624b511020e71bcc80ee6578",
+          "Thesis.IRC.fundamental_image": "e5fe836513f20ffed42f6daf4d751ec9622a658339689e2a7bc2f5dd899f301c"
+        }
+      }
+    },
+    {
+      "batch": "lexmin",
+      "target": "alg-lexmin",
+      "outcome": "approved",
+      "recorded_in": "c82f8c438a556542a449008a21f0b1367423f448",
+      "reviewed_revision": null,
+      "reading_sha256": "a4daf10bab3d72eaf9713f520bb9308743682be746b3a8d0c841317577a8f236",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "c82f8c438a556542a449008a21f0b1367423f448",
+      "statements": {
+        "Thesis.LexMin.loop": "14de24ca9a7836c684179942a466e0bee4f5c6f325dedbdc367a6ae98ddbf30c",
+        "Thesis.LexMin.run": "88bf9120cdccbe175045e8249cdaae0603bfa537a8c95df3460196696fbe0e4c"
+      },
+      "definitions": {},
+      "compiled": {
+        "sources_sha256": "c6c6b720a14c1c9b4060a339f3a4f799b864932f6014ce0f858bdeda0364dfc8",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.LexMin.loop": "9b17ceb2e42aae66ae86afb93df2780cf960fc096739236be30c8f5345e42599",
+          "Thesis.LexMin.run": "76c76e7e846f1e91f55d722e92cbde5d8393538c8ee92cf70b9cc701b5a485bf"
+        }
+      }
+    },
+    {
+      "batch": "lexmin",
+      "target": "def-lexmin",
+      "outcome": "approved",
+      "recorded_in": "c82f8c438a556542a449008a21f0b1367423f448",
+      "reviewed_revision": null,
+      "reading_sha256": "ffc9bf8ac2b5e6d469355b864eb8fe2ac53df471d54cbf1548e684021cc87cb5",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "c82f8c438a556542a449008a21f0b1367423f448",
+      "statements": {
+        "Thesis.LexMin.minimum_exists": "03ab25c682fb581e0a32b5ef671e2a15d1294beee69893ab2571b02cb48da125",
+        "Thesis.LexMin.isMinimum_unique": "f00d85637da2f5e2ad9546a0cf4c29d63ae5105c7436cd288fa82fa861445d43"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388",
+        "Thesis.LexMin.IsMinimum": "ac3bcc38b89a98294f522ebc130993a67ee2059542b6b4c789b0bd54f0529148",
+        "Thesis.LexMin.minimum?": "0086305b4e609b8bf8a46bc4fbf8a241e2f81c497228a9c0f70d17251f7133f0"
+      },
+      "compiled": {
+        "sources_sha256": "c6c6b720a14c1c9b4060a339f3a4f799b864932f6014ce0f858bdeda0364dfc8",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.LexMin.minimum_exists": "e2adf1967d38cc824b8f7a63c03e58ea1ab25037bbea2193c6a3d44c57b50dd8",
+          "Thesis.LexMin.isMinimum_unique": "b4a4eb05219a9e44f29b5c05173e268006aea8e72c3dc5a6a352fd26cca7f4a2"
+        }
+      }
+    },
+    {
+      "batch": "lexmin",
+      "target": "the-alg-lexmin-correctness",
+      "outcome": "approved",
+      "recorded_in": "c82f8c438a556542a449008a21f0b1367423f448",
+      "reviewed_revision": null,
+      "reading_sha256": "433b9b9ea96cd1b44d51010d635635fe6bbffe7a50325ace946f31822b28705b",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "c82f8c438a556542a449008a21f0b1367423f448",
+      "statements": {
+        "Thesis.LexMin.loop_refines": "05fe31325b16a761b740340b60c8826662116d452939a286cf15502f0af0991f",
+        "Thesis.LexMin.run_eq_greedy": "df84aac51669f5160201e815e60a996771c650c1c4289cfc91a892ced2ded985",
+        "Thesis.LexMin.run_eq_minimum": "e9f50c6ea1903cefe4ee1c00628e71d54981350d7ef562988f52780d968f2b5a",
+        "Thesis.LexMin.correct": "8e9596c47abc9bea0d0b01f3dd30a1ef0b7ac860aba2e1c9e7499499448064a1"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388",
+        "Thesis.LexMin.IsMinimum": "ac3bcc38b89a98294f522ebc130993a67ee2059542b6b4c789b0bd54f0529148",
+        "Thesis.LexMin.greedy": "6969b0f2892b7c1477aa2f1e46eb78b0018997ee83831d126473a00a93247efc",
+        "Thesis.LexMin.loop": "14de24ca9a7836c684179942a466e0bee4f5c6f325dedbdc367a6ae98ddbf30c",
+        "Thesis.LexMin.minimum?": "0086305b4e609b8bf8a46bc4fbf8a241e2f81c497228a9c0f70d17251f7133f0",
+        "Thesis.LexMin.run": "88bf9120cdccbe175045e8249cdaae0603bfa537a8c95df3460196696fbe0e4c"
+      },
+      "compiled": {
+        "sources_sha256": "c6c6b720a14c1c9b4060a339f3a4f799b864932f6014ce0f858bdeda0364dfc8",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.LexMin.loop_refines": "fb7175f99339385f09ff65ca54ca9089428542c714c82215917ca885b8a370ae",
+          "Thesis.LexMin.run_eq_greedy": "2f76aa3b252443f1180422c42b7b1277da56368e89203a9bc0e47611868f1ea8",
+          "Thesis.LexMin.run_eq_minimum": "7a16daaee05ab0b31d9d874436f5591682ec9b9cbe1ff8c8842ee0d1ea1b0c6c",
+          "Thesis.LexMin.correct": "c52c584f24da9f1932bbce93317638bbedc2d0ca1897fdb577dd632cd60092dc"
+        }
+      }
+    },
+    {
+      "batch": "lexmin",
+      "target": "the-lexmin",
+      "outcome": "approved",
+      "recorded_in": "c82f8c438a556542a449008a21f0b1367423f448",
+      "reviewed_revision": null,
+      "reading_sha256": "5e29df870c665ab13d30b8dacb2dd29c1be48fcfed8b66ecdbc71a7f79cde726",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "c82f8c438a556542a449008a21f0b1367423f448",
+      "statements": {
+        "Thesis.LexMin.greedy_first": "7489f13b203ecab4ac4df918155273d6d329d6ee240fb6f6d176cf8c3220fa7f",
+        "Thesis.LexMin.greedy_minimum": "dbb4b4d7d1949c74d8096eaf319b17619217616adc065454f979dbbb12bda65d",
+        "Thesis.LexMin.greedy_unique": "64d62ce1101f37df01afbf38017b687e99f7c6162972e0e4f611097a5554fde7"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388",
+        "Thesis.LexMin.IsMinimum": "ac3bcc38b89a98294f522ebc130993a67ee2059542b6b4c789b0bd54f0529148",
+        "Thesis.LexMin.greedy": "6969b0f2892b7c1477aa2f1e46eb78b0018997ee83831d126473a00a93247efc"
+      },
+      "compiled": {
+        "sources_sha256": "c6c6b720a14c1c9b4060a339f3a4f799b864932f6014ce0f858bdeda0364dfc8",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.LexMin.greedy_first": "9a75f68e95ca1531ceb764d2605246fe6b718473f2fe2621a83b6bc0bfd9c638",
+          "Thesis.LexMin.greedy_minimum": "c6d2767c6467a05222a7538648aaf11b59d8da62e2975af7e55bcc4b2cbbe26f",
+          "Thesis.LexMin.greedy_unique": "5b55382c0d6bf4767652c8cd28bc0bf2cd64ba4b08c59e9268e2931b07ded6b2"
+        }
+      }
+    },
+    {
+      "batch": "lexsucc",
+      "target": "lem-a_k-1-can-be-increased",
+      "outcome": "approved",
+      "recorded_in": "bd5aefffe6542c12d63cc3f40f36b181a52c313b",
+      "reviewed_revision": null,
+      "reading_sha256": "b3b64d47b6aceb70881f29f992ff59651a6a497d345fd15f42ba65460cf1e886",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "bd5aefffe6542c12d63cc3f40f36b181a52c313b",
+      "statements": {
+        "Thesis.LexSucc.replace_pair": "acfcbac612e97ad748ae65b1d28a934e56eaf5c7da7f7b13de0d7ff86546f8b5",
+        "Thesis.LexSucc.penultimate_increase": "76db7b9542edb7ff44e1fcd59ad23e0dfed91d29c14c1ade3cce77de1576835a"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388"
+      },
+      "compiled": {
+        "sources_sha256": "4f403a33fcae752e91805ba8c96300be09541377e0e6774adb36d3c7ad457440",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.LexSucc.replace_pair": "a4f6a2974adadcbd69ce0f1507cf4ae1873cdd33ef9ab3cb2c8d664cff561e29",
+          "Thesis.LexSucc.penultimate_increase": "1a237a6171ac85743400439df4d6bae18fb81d18428f774f19529cdf2402ec78"
+        }
+      }
+    },
+    {
+      "batch": "lexsucc",
+      "target": "the-lexsucc",
+      "outcome": "approved",
+      "recorded_in": "bd5aefffe6542c12d63cc3f40f36b181a52c313b",
+      "reviewed_revision": null,
+      "reading_sha256": "db104ec6f64931a7d8e00c4f4fcc7d8441a69d538e0f929bb09793fb08fe3cb9",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "bd5aefffe6542c12d63cc3f40f36b181a52c313b",
+      "statements": {
+        "Thesis.LexSucc.least_above": "57faf823ce801d087feb736ece662793420eea67bc2ced8af8c95eee5f1472e5",
+        "Thesis.LexSucc.successor_of_minimum": "b8f4f3e691041e809873af6ef49deefdd245f609c64dafbef3f0e30d45e1b27e",
+        "Thesis.LexSucc.successor_exists": "1d5d0dea5ebd1791caa4030a3279b94565be9307e2a63ee5bdd3d8634ce04bbd",
+        "Thesis.LexSucc.greedy_successor": "82036928e85bb0aca315b7644e61d399406069a1a03bfddeeade5be966c1d481",
+        "Thesis.LexSucc.successor_correct": "f6dad1dcea6da9f32379fda9bf8fa811d064cafb4902d40751ca3173c4345364",
+        "Thesis.LexSucc.successor?": "51663a076f7bcc12a7e2841a0532ce995af3796d1e65c55b1f66ef387910a44c"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388",
+        "Thesis.LexMin.IsMinimum": "ac3bcc38b89a98294f522ebc130993a67ee2059542b6b4c789b0bd54f0529148",
+        "Thesis.LexMin.greedy": "6969b0f2892b7c1477aa2f1e46eb78b0018997ee83831d126473a00a93247efc",
+        "Thesis.LexMin.minimum?": "0086305b4e609b8bf8a46bc4fbf8a241e2f81c497228a9c0f70d17251f7133f0",
+        "Thesis.LexSucc.IsSuccessor": "398578e46c9425a258ada90d4faa98c46ce99aefae1c41e991d5608e9ce24014"
+      },
+      "compiled": {
+        "sources_sha256": "4f403a33fcae752e91805ba8c96300be09541377e0e6774adb36d3c7ad457440",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.LexSucc.least_above": "d61c19efe64ca5ff6c85e40bf1fdd59c4fd01c9da42517cb084183bc2c61b526",
+          "Thesis.LexSucc.successor_of_minimum": "193cb1f13df20a7d00b38708c408a19d2b91e0ec1f688cdbdf2e7a840e121794",
+          "Thesis.LexSucc.successor_exists": "d4744655c9fb6965e20c4f3dd82c3a7bb7ca5956e3b86f1308c3a674f15ecb8e",
+          "Thesis.LexSucc.greedy_successor": "5b7b6d41b85cf5f99dd74f33a50f277fde4e7208e93f40f40c4fcf87b3767a59",
+          "Thesis.LexSucc.successor_correct": "5214d9c955592256dd40da4f43a747d4943d7cd9adc10c29229b7a15ca8590f5",
+          "Thesis.LexSucc.successor?": "9e95cbd884be77ec75bf75a1354c7fe89fdb1acf68851e94b855fcd1a6fd068e"
+        }
+      }
+    },
+    {
+      "batch": "recgen-cost",
+      "target": "the-rec-gen-cat",
+      "outcome": "approved",
+      "recorded_in": "d4c4e43166236087d012424306008017f93397ba",
+      "reviewed_revision": null,
+      "reading_sha256": "3ebaf4ac4fa69506931395c5120f9e97294d3ccafcf6f302d1ac75866ffa912a",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "d4c4e43166236087d012424306008017f93397ba",
+      "statements": {
+        "Thesis.RecGen.loop_counts": "27bf62a5bdd1eee815eb821f6f8821c6be5824a8ce2d99c4731d50bcad0a5d3d",
+        "Thesis.RecGen.measureLoop_refines": "71d62edd0b07727e87bbdabfa44743f6481067ee7ceee32998f7790457c4cf35",
+        "Thesis.RecGen.exact_counts": "8b1448acc03bd1c9cbd28735bb2179f59a2da4a1ed3e1788678b9d6cebf84e44",
+        "Thesis.RecGen.constant_amortised": "61cf79f857ccea9ec36b7a7359b997738619261d94bfee7ce5a4d69c6ea48c1f"
+      },
+      "definitions": {
+        "Thesis.IRC.C": "99943faf3cd0b8b46c3d19c0d3e7128770f1897b40756cd1d5ac90bcebb838dd",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.RecGen.Event": "317e8d53ebc9280914e46b393cc75a68d637938685da4c29a5c35985a3540e92",
+        "Thesis.RecGen.Step": "ac88a997292cb51c17850c0eeceeec9eaa2013446c0e3b366303364326407e8d",
+        "Thesis.RecGen.measureLoop": "912971639fbbd979daf97e0c0efc68be96c54541eb300e374e0d67a6219ea606",
+        "Thesis.RecGen.program": "b577e2b341c0ef53fe28b6e246a93921ba8159089d94143f66a881823f0dca36",
+        "Thesis.RecGen.runArray": "524cbf11c5084c3e966b7b8b1459abda776c53693697e4d148356a7f49c074c5",
+        "Thesis.RecGen.trace": "040962da31883b2f37d8f37cae7b3cc3f014304ced27d74f4fe27eb62bc48506",
+        "Thesis.RecGen.visitRows": "0740bac10f0e18e1d4c5afda9882ceb1ae6fbdf82d9afdcdd1828b8fbd05d93a",
+        "Thesis.RecGen.work": "1303baa57a649dd81496dbf10a1e5385a63250a650421d64e2f93b83d9e73238"
+      },
+      "compiled": {
+        "sources_sha256": "00df5f45952a0bb93caf78094d3a3b04faa7c436b1ea74dec34c22d9153c52d2",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.RecGen.loop_counts": "ef8ac7c871450b73272e0d3319417acd6a3304fef3988a24719f6afdd150c24e",
+          "Thesis.RecGen.measureLoop_refines": "724d09d913674724eb81184f35d2141b457984f10d0e88c1b31ed35d0e228600",
+          "Thesis.RecGen.exact_counts": "f9e2b230f02da2c5ab9ad1f1f3ec7932b0df306cba4ed5347d3f35facb6747f1",
+          "Thesis.RecGen.constant_amortised": "4877905af494a82e96e1c40c6d116f4774b2bd9d3cca0c961471257559430bb2"
+        }
+      }
+    },
+    {
+      "batch": "results",
+      "target": "alg-rule-asc",
+      "outcome": "approved",
+      "recorded_in": "8ebe6274de591bcba7b84daf47ed727ad9f6fbd9",
+      "reviewed_revision": null,
+      "reading_sha256": "3d7db85f5071c6827df7ef5fa9d6b50c53be91e9388f389a6358af240edd1deb",
+      "coverage": null,
+      "covers": "reading",
+      "decision_sha256": "a22d1fe5b57b6fbd059a2851c8741e398cbf06269cdb6a809632cc8d390e2b4f",
+      "scope": "The author approved the informal targets and conventions. Direct review of the Lean definitions is pending."
+    },
+    {
+      "batch": "results",
+      "target": "tab-enumerative-dualities/alladi",
+      "outcome": "approved",
+      "recorded_in": "8ebe6274de591bcba7b84daf47ed727ad9f6fbd9",
+      "reviewed_revision": null,
+      "reading_sha256": "35f2a7269dec653d853eaeb477b50fdcc227ecc579828be35a03afd37c4352a8",
+      "coverage": null,
+      "covers": "reading",
+      "decision_sha256": "a22d1fe5b57b6fbd059a2851c8741e398cbf06269cdb6a809632cc8d390e2b4f",
+      "scope": "The author approved the informal targets and conventions. Direct review of the Lean definitions is pending."
+    },
+    {
+      "batch": "results",
+      "target": "the-feasible-initial-parts",
+      "outcome": "approved",
+      "recorded_in": "8ebe6274de591bcba7b84daf47ed727ad9f6fbd9",
+      "reviewed_revision": null,
+      "reading_sha256": "bb4c498e2d5fef1056e845a683164293ac3c750ce77f5f23e9ed6090a9072116",
+      "coverage": null,
+      "covers": "reading",
+      "decision_sha256": "a22d1fe5b57b6fbd059a2851c8741e398cbf06269cdb6a809632cc8d390e2b4f",
+      "scope": "The author approved the informal targets and conventions. Direct review of the Lean definitions is pending."
+    },
+    {
+      "batch": "rulegen",
+      "target": "alg-rule-gen",
+      "outcome": "approved",
+      "recorded_in": "cd782c7a580644525800fbc2e31cc2799a52786b",
+      "reviewed_revision": null,
+      "reading_sha256": "ff6e5f777304d8214a2bba4002f86889e7768ca97f5be8a1242e41a379ed7add",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "cd782c7a580644525800fbc2e31cc2799a52786b",
+      "statements": {
+        "Thesis.RuleGen.seed": "0b9685c676a113f110627b0322a3873d8314088c7839d9b72325866807cab5c0",
+        "Thesis.RuleGen.trace": "bb642da59743fa929a7bb22e37c4aa6bde18f4980063c6eff200777f93e64452",
+        "Thesis.RuleGen.visits": "742fbd4ca5b222262a00506d51e01839f7d6eb0070ba09c497afb55ef16cdbf1"
+      },
+      "definitions": {
+        "Thesis.RuleGen.Buffer": "de3cc666e88839493cd9c6b809f4e9bf25bec87546dafb7df445fe591bcdd04f",
+        "Thesis.RuleGen.Buffer.parts": "a998c4a7a44acf74625429d051ea91ec69552ebc4cfc684c90f9426e6923ff04",
+        "Thesis.RuleGen.advance": "31381a1736737b62f5f52234b636ec6ece44f84c59cb2fdc11231582e17b7fbb",
+        "Thesis.RuleGen.fill": "c6b091fb2459e214f00d48b0fe38c99308d818f1c6cc4b53b338a5f0f53ff903"
+      },
+      "compiled": {
+        "sources_sha256": "23524f1f76bfe8e7a75695cd0744e248bb9fc1389551201e47a6269df0e67e80",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.RuleGen.seed": "5f54029b9fb614981e6743b9800970f176b9e047bbbb29fad0aa3ee1eeca7ab8",
+          "Thesis.RuleGen.trace": "9bfff15abaf61e2f2b5e17ba3479afce1d0efac36c606d236ce67277a4161e0b",
+          "Thesis.RuleGen.visits": "c71927f94dd75af24295fe7cb5cc4c585472eb81955e18346e437335d8ac2b94"
+        }
+      }
+    },
+    {
+      "batch": "rulegen",
+      "target": "the-alg-rule-gen-correctness",
+      "outcome": "approved",
+      "recorded_in": "cd782c7a580644525800fbc2e31cc2799a52786b",
+      "reviewed_revision": null,
+      "reading_sha256": "373ea425be3aad42c12dfccf01b044c9c89314d37a04a643ab31768180bc2475",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "cd782c7a580644525800fbc2e31cc2799a52786b",
+      "statements": {
+        "Thesis.RuleGen.seed_first": "bc0be39cacf9cb069e69cf4f045bd0f0956fb82552e2632c38807392fcc3785c",
+        "Thesis.RuleGen.advance_next": "3d78962b18482076e793fd60c1782e0be4d31ef14cd44a0f0973de0b951220a1",
+        "Thesis.RuleGen.trace_suffix": "8d7f331f1809d6fb167e2eb3b73948f72199ee334e12de5ac6956c225cfbf575",
+        "Thesis.RuleGen.visits_exact": "51e9a21a3140982d771ff2890257e9ed11ba8b27e10142cb3a17dcb6e3a30c96",
+        "Thesis.RuleGen.correct": "a8644d03542a4f7d17c62ea81ac54329220949b62f4dfe915f362b480783ef99",
+        "Thesis.RuleGen.Represents": "4dd38082df3e42fd0b2d49f2c03a79eee4bb16bf417bd4e4f7e72d0eded9cbfe"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388",
+        "Thesis.LexMin.greedy": "6969b0f2892b7c1477aa2f1e46eb78b0018997ee83831d126473a00a93247efc",
+        "Thesis.LexSucc.IsSuccessor": "398578e46c9425a258ada90d4faa98c46ce99aefae1c41e991d5608e9ce24014",
+        "Thesis.RuleGen.Buffer": "de3cc666e88839493cd9c6b809f4e9bf25bec87546dafb7df445fe591bcdd04f",
+        "Thesis.RuleGen.Buffer.parts": "a998c4a7a44acf74625429d051ea91ec69552ebc4cfc684c90f9426e6923ff04",
+        "Thesis.RuleGen.advance": "31381a1736737b62f5f52234b636ec6ece44f84c59cb2fdc11231582e17b7fbb",
+        "Thesis.RuleGen.fill": "c6b091fb2459e214f00d48b0fe38c99308d818f1c6cc4b53b338a5f0f53ff903",
+        "Thesis.RuleGen.seed": "0b9685c676a113f110627b0322a3873d8314088c7839d9b72325866807cab5c0",
+        "Thesis.RuleGen.trace": "bb642da59743fa929a7bb22e37c4aa6bde18f4980063c6eff200777f93e64452",
+        "Thesis.RuleGen.visits": "742fbd4ca5b222262a00506d51e01839f7d6eb0070ba09c497afb55ef16cdbf1"
+      },
+      "compiled": {
+        "sources_sha256": "23524f1f76bfe8e7a75695cd0744e248bb9fc1389551201e47a6269df0e67e80",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.RuleGen.seed_first": "1003d5bd31958956c56ef5bd8f09232d385900f55b4612ffb5881a2cb8febdba",
+          "Thesis.RuleGen.advance_next": "ac8d013463d468cdc795654473ad116c2cbe5d1e773c2c20a36221569c703d31",
+          "Thesis.RuleGen.trace_suffix": "3416c512e433858d2d0fd5f832246d667b51991b394b949efc3b34b52f9e611f",
+          "Thesis.RuleGen.visits_exact": "a0ab03bb6130d9733126db47c693d24708ce27ecac5981024375d4a59b47dcc7",
+          "Thesis.RuleGen.correct": "653a1f83e4296d07c4d65087513b85f819e1bc9f92aa269bbb45ba489eff3de3",
+          "Thesis.RuleGen.Represents": "c7d17f016e369c7f0d6363f1580fdba872be73122ad702fa8deadb1d60761942"
+        }
+      }
+    },
+    {
+      "batch": "rulegen-buffer",
+      "target": "alg-rule-gen",
+      "outcome": "approved",
+      "recorded_in": "5b5a1fefd2e0d5611191fb4288ab51e452ce6d59",
+      "reviewed_revision": null,
+      "reading_sha256": "d0c3524853d8f2ae2d291a95129f9976470cd32cc50832f241621d2aec6a335f",
+      "coverage": "single iteration and fixed-buffer suffix writes",
+      "covers": "reading at a Lean revision",
+      "lean_revision": "5b5a1fefd2e0d5611191fb4288ab51e452ce6d59",
+      "statements": {
+        "Thesis.RuleGen.fill_refines": "0b4d820d0b866a4fa388e61af311d2f34232742abecfac447f54b27b94d9a422",
+        "Thesis.RuleGen.fill_eq_lexMin": "8cca60632ee2675a874a6ab600caaaf766bb8e8fe04efc0dfb49a6ec9278fb25",
+        "Thesis.RuleGen.advance_refines": "3c55ac28febf514b9016b8a7560d42d83431734a5740b0eab0562c1a9f83ee74",
+        "Thesis.RuleGen.advance_minimum": "e7210e6c3a9959e75c77859a97bafe2d4b7e0c64b4fe4e8e18f47973fadfdd41",
+        "Thesis.RuleGen.fill": "c6b091fb2459e214f00d48b0fe38c99308d818f1c6cc4b53b338a5f0f53ff903",
+        "Thesis.RuleGen.advance": "31381a1736737b62f5f52234b636ec6ece44f84c59cb2fdc11231582e17b7fbb"
+      },
+      "definitions": {
+        "Thesis.Adjacent": "ace6ed3c9dde619314ffa3f02115c13790a68d4babd37cbd651c62a0ff1894c0",
+        "Thesis.IRC.Bounded": "f977083837c990bb8aeb49f48572b551994e8327bdf6d137649fe724430f5b5f",
+        "Thesis.IsIRC": "f9065af4efd12b2b76c98990adeedcedc8779932324a2d0de3bd0a6ce4740388",
+        "Thesis.LexMin.IsMinimum": "ac3bcc38b89a98294f522ebc130993a67ee2059542b6b4c789b0bd54f0529148",
+        "Thesis.LexMin.greedy": "6969b0f2892b7c1477aa2f1e46eb78b0018997ee83831d126473a00a93247efc",
+        "Thesis.LexMin.loop": "14de24ca9a7836c684179942a466e0bee4f5c6f325dedbdc367a6ae98ddbf30c",
+        "Thesis.RuleGen.Buffer": "de3cc666e88839493cd9c6b809f4e9bf25bec87546dafb7df445fe591bcdd04f",
+        "Thesis.RuleGen.Buffer.parts": "a998c4a7a44acf74625429d051ea91ec69552ebc4cfc684c90f9426e6923ff04"
+      },
+      "compiled": {
+        "sources_sha256": "5dc981d989aedc29cd7cbb1408272147811f3c5bf91286ccf2ed52aeba45cdd3",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.RuleGen.fill_refines": "d83f9835a838fda9ddd5cbc29b0045cffdddc37fb632504a99acd04255198f0f",
+          "Thesis.RuleGen.fill_eq_lexMin": "f1bd1f09bc8a6dc25316310b4893e67ff4ab80cd774338ab2af4fad05cd40c35",
+          "Thesis.RuleGen.advance_refines": "9037e620a5c87c9a66f3998ed0b34703caa8d4a9ed02493112326e2ea9246a9b",
+          "Thesis.RuleGen.advance_minimum": "2efd1e7009cc1da2535b6f5c425abecbf56c3ff084c3c6fc4751f15e7706d1f6",
+          "Thesis.RuleGen.fill": "7fcfe4a14a4a85016a8c7e3910cea7c0b9b6e37fc3129429f82ec44e08adaf01",
+          "Thesis.RuleGen.advance": "087a5aba02a8b46ad3d156f242cd21f6b50828ceeff6363b5a0a2d13f9a99ffd"
+        }
+      }
+    },
+    {
+      "batch": "tabulate",
+      "target": "alg-tabulate",
+      "outcome": "approved",
+      "recorded_in": "e6d7b7aa2c19b5cd841e91ff7c9884fe9fb1df53",
+      "reviewed_revision": null,
+      "reading_sha256": "f7c06d3c314b3afa6d3bc8eda71fc81f88d80a9008013d2ca600fd811fbbc6b2",
+      "coverage": null,
+      "covers": "reading at a Lean revision",
+      "lean_revision": "e6d7b7aa2c19b5cd841e91ff7c9884fe9fb1df53",
+      "statements": {
+        "Thesis.Tabulate.fill_correct": "f5167f5779a122057d4a07db13abe56e02f88b0a3bca0c50fabad96e0a3fd698",
+        "Thesis.Tabulate.tabulate_correct": "5e0c30d1efc25d498d00e18f909f910aebe5b4475161e6bd9023afbfccdb35f3",
+        "Thesis.Tabulate.cell_outside": "6431a169d3849091e5b981e1a76cfc7c8f863d7ac810c2a950b20216f98e87d9"
+      },
+      "definitions": {
+        "Thesis.IRC.C": "99943faf3cd0b8b46c3d19c0d3e7128770f1897b40756cd1d5ac90bcebb838dd",
+        "Thesis.IRC.ircs": "c8df4cac95dd917ab2241551b05081d99d51622baecdfcb6ba746950c1659d8b",
+        "Thesis.Tabulate.Suffix": "451a40487d31e0e193dc0164e88568034e66154a12e803c8b4073b73da4d7ab1",
+        "Thesis.Tabulate.Table": "b229a2d99e46cd9c3b56ff285d20ad777fee8b66fa9f62020d669460c6b8a929",
+        "Thesis.Tabulate.cell?": "ed45efbf5a55623caee394ae40e418d4f78213bd55258eba0f86a0e9da299237",
+        "Thesis.Tabulate.fill": "a968591fb73900fea96c64d6c94071c294d2f76c8fd69fc7f05aa3d4f31886ae",
+        "Thesis.Tabulate.tabulate": "5341d187f940998afc6cec74082a7b940ca0bd96609aeb6232b96e8738c2ad34"
+      },
+      "compiled": {
+        "sources_sha256": "796f83caf24f6975b171394a74e16de308769d41befe063895e46d67df6ef2d6",
+        "inputs": {
+          "tools/dump_declarations.lean": "9fa3af6af53bc46f26ba3c0b0f49680ecbaf83dc0927a1589928ff56d08c4379",
+          "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+          "lean/lake-manifest.json": "1f0d0ab2f2792ebe28739200d4beec7946772af96ef110d83416a71accc9d522",
+          "lean/lakefile.toml": "af3801a45f1b304334ea070e6d02012250f34d2987fe09bbd9611f057a43f258"
+        },
+        "meanings": {
+          "Thesis.Tabulate.fill_correct": "d104f9363b8cf5e5237a4b6d7fb18c10d674ca159509f8d4efa4b11875633ac6",
+          "Thesis.Tabulate.tabulate_correct": "0d527d3add9e864c59ffb54fd71ea57eef7a6138771669040bdb832cf80008db",
+          "Thesis.Tabulate.cell_outside": "c10e0d463310512c20b2673b0c423f75fed23ebd7ab605c55a6d5a7bb35f1649"
+        }
+      }
+    }
+  ]
+}

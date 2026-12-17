@@ -1,0 +1,20 @@
+% Environments shared by the web and print versions.
+% One counter per kind and chapter, as in thesis/definitions.tex, so that theorem, lemma,
+% corollary and definition numbers agree with the thesis.
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{algorithm}{Algorithm}[chapter]
+% These kinds have no printed number in the thesis.
+\newtheorem{tablerow}{Table row}[chapter]
+\newtheorem{workedexample}{Worked example}[chapter]
+\newtheorem{prose}{Prose claim}[chapter]
+\newtheorem{sourceequation}{Equation claim}[chapter]
+
+% The thesis prints algorithm and line numbers in these subscripts. Here they show labels.
+\newcommand{\trs}[1]{R_{\text{#1}}}
+\newcommand{\tws}[1]{W_{\text{#1}}}
+\newcommand{\ti}[1]{I_{\text{#1}}}
+\newcommand{\ai}[1]{\bar{I}_{\text{#1}}}
+\newcommand{\freq}[1]{t_{\text{#1}}}

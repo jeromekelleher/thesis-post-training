@@ -9,6 +9,7 @@ from batch_manifests import batch_manifests
 from counting_attempt import snapshots
 from pilot_snapshot import LEAN, ROOT, build_package, check, sha
 from replay_counting import replay, tasks
+from source_migration import audited_imports, current_matches, verify, verify_extension
 from validate_datasets import check_proof, classify, pinned_environment, records, rejection_reason
 
 
@@ -40,6 +41,22 @@ def replay_fresh(attempt, data, edits, pairs):
     print(f"Fresh tool-free {call['target']}: {'accepted' if accepted else 'rejected'}", flush=True)
 
 
+def check_current(batch, inv, file, pairs, reviewed, migrated, seed):
+    """Audit the current module against its current imports, which can differ from the frozen library
+    even when the module itself has been approved again. Then compare any migrated sources."""
+    names = [task["declaration"] for _, task in pairs]
+    for target in inv["targets"].values():
+        names.extend(target.get("current_evidence", []))
+    with pinned_environment(build_package(*audited_imports(file, reviewed), seed=seed)):
+        check_proof((ROOT / file).read_text(), *names, *inv.get("additional_current_theorems", []))
+    print(f"Current {batch} theorems audited.", flush=True)
+    if migrated:
+        verify(reviewed, seed)
+    elif any(current_matches(p, reviewed[p], recorded=reviewed) == "extended"
+             for p in ("lean/lake-manifest.json", "lean/lakefile.toml") if p in reviewed):
+        verify_extension(reviewed, seed)
+
+
 def main(default_batch=None):
     parser = argparse.ArgumentParser(description=__doc__)
     manifests = batch_manifests()
@@ -62,10 +79,15 @@ def main(default_batch=None):
     final, module = edits[-1]
     check(final["exit_code"] == 0, "unverified final submission")
     frozen = {file: module}
+    reviewed, migrated = {}, False
     for path, digest in inv["files"].items():
         if args.check_current:
-            reviewed = inv["author_review"]["module_sha256"] if path == file else digest
-            check(sha((ROOT / path).read_text()) == reviewed, f"current source mismatch: {path}")
+            # A pending review can be recorded as null.
+            review = inv.get("author_review") or {}
+            reviewed[path] = review.get("module_sha256", digest) if path == file else digest
+            match = current_matches(path, reviewed[path], recorded=inv["files"])
+            check(match, f"current source mismatch: {path}")
+            migrated |= match == "migrated"
         if path not in frozen:
             current = ROOT / path
             if current.is_file() and sha(current.read_text()) == digest:
@@ -87,16 +109,12 @@ def main(default_batch=None):
     # Build only the imports. The target module itself is absent from the prover's library.
     imports = {Path(p).relative_to("lean"): s for p, s in frozen.items() if p.startswith("lean/") and p != file}
     targets = re.findall(r"^public import (Thesis\.[\w.]+)$", module, re.M)
-    with pinned_environment(build_package(imports, targets)):
+    with pinned_environment(build_package(imports, targets)) as work:
         if inv["fresh_attempt"] is not None:
             replay_fresh(inv["fresh_attempt"], data, edits, pairs)
         replay(pairs, len({task["family"] for _, task in pairs}), ledger)
         if args.check_current:
-            names = [task["declaration"] for _, task in pairs]
-            for target in inv["targets"].values():
-                names.extend(target.get("current_evidence", []))
-            check_proof((ROOT / file).read_text(), *names, *inv.get("additional_current_theorems", []))
-            print(f"Current {batch} theorems audited.")
+            check_current(batch, inv, file, pairs, reviewed, migrated, work / ".lake/build")
 
 
 if __name__ == "__main__":
