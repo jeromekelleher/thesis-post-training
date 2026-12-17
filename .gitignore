@@ -18,6 +18,7 @@
 
 # Lean build products
 /lean/.lake/
+/extensions/.lake/
 
 # Python bytecode
 __pycache__/

@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\newcommand{\s}{\sigma}\newcommand{\sd}{\sigma^{*}}\newcommand{\NN}{\mathbb{N}}
+\title{Interpart restricted compositions and the classical theory of partitions}\author{}\date{Working note, 17 December 2026}
+\begin{document}\maketitle
+Let $\s:\mathbb Z^+\to\mathbb Z^+$. A composition $a_1\cdots a_k$ is admissible if $\s(a_i)\le a_{i+1}$ for all $i<k$. Write
+\[F_\s(z)=F_\s(z;q)=\sum_{a\ \mathrm{admissible}}z^{k}q^{a_1+\cdots+a_k}=\sum_{k\ge0}c_k(q)z^k ,\]
+including the empty composition, so $C_\s(n)=[q^n]F_\s(1)$. Let $F_m$ be the same sum over $a_1\ge m$. Theorem 3.4 of the thesis is the functional equation
+\begin{equation}\label{fe}F_m=F_{m+1}+zq^mF_{\s(m)}.\end{equation}
+Write $S(c,j)=c+\s(c)+\cdots+\s^{j-1}(c)$ for the weight of the greedy chain.
+
+The theorems and propositions below have been proved in Lean, apart from the infinite determinants in Theorem~\ref{det}. Section~\ref{status} lists the Lean names and says where the formal statements differ. The proofs given here are the short ones, and some of the Lean proofs take another route.
+
+\section{The generating function}
+\begin{theorem}[Determinant form, any $\s$]\label{det}
+Let $K_{xy}=q^{(x+y)/2}[\s(x)\le y]$ and $K^c_{xy}=q^{(x+y)/2}[\s(x)>y]$ for $x,y\ge1$. For $0<q<1$,
+\[F_\s(z)=\frac{\det(I+zK^c)}{\det(I-zK)}.\]
+\end{theorem}
+\begin{proof}Let $u_x=q^{x/2}$. Summing over the number of parts, $F_\s(z)=1+z\,u^T(I-zK)^{-1}u$. The matrices have absolutely summable entries, so they are trace class. The rank-one determinant formula gives $\det(I-zK)F_\s(z)=\det(I-zK+zuu^T)$, and $uu^T-K=K^c$.\end{proof}
+The Lean statement avoids infinite determinants. Let $T_{xy}=[\s(x)\le y]q^y$ and $U_{xy}=[\s(x)>y]q^y$ for $1\le x,y\le M$. Then $\det(I-zT)F_\s(z)\equiv\det(I+zU)\pmod{q^{M+1}}$ as formal power series, for every $M$.
+
+\begin{theorem}[Duality, nondecreasing $\s$]\label{dual}
+Let $\sd(y)=\min\{x:\s(x)>y\}$, with $\sd(y)=\infty$ if there is no such $x$. Then $\sd$ is nondecreasing, $\s^{**}=\s$, and \[F_\s(z)\,F_{\sd}(-z)=1.\]
+\end{theorem}
+\begin{proof}Let $G(z)$ count words in which every adjacent pair \emph{violates} the restriction, $a_{i+1}<\s(a_i)$. In $F_\s(z)G(-z)$, consider pairs (admissible word $u$, violating word $v$) with sign $(-1)^{|v|}$. Moving the last letter of $u$ to the front of $v$, or the first letter of $v$ to the end of $u$, whichever is allowed, is a sign-reversing involution. Exactly one move is allowed unless both words are empty, so $F_\s(z)G(-z)=1$. Reversing a violating word turns $a_{i+1}<\s(a_i)$ into $b_{i+1}\ge\sd(b_i)$, because $\s$ is nondecreasing. So $G=F_{\sd}$. Finally $\sd(x)>y\iff\s(y)\le x$, which gives $\s^{**}=\s$.\end{proof}
+The cancellation is the theorem of Carlitz, Scoville and Vaughan (1976). What the framework adds is that nondecreasing restriction functions are closed under it. In Lean the duality comes from the determinants instead: the matrix $T$ for $\sd$ is, up to the diagonal weights, the transpose of $U$ for $\s$.
+
+The number line of Chapter 3 has a reflection:
+\begin{center}\begin{tabular}{lll}\toprule $\s$ & $\sd$ & $F_\s(z)F_{\sd}(-z)=1$ reads\\\midrule
+$1$ (all compositions) & $\infty$ (single parts) & $\bigl(1-\tfrac{zq}{1-q}\bigr)^{-1}\cdot\bigl(1-\tfrac{zq}{1-q}\bigr)$\\
+$x$ (partitions) & $x+1$ (distinct parts) & Euler: $\prod(1-zq^i)^{-1}\cdot\prod(1-zq^i)$\\
+$x+d$ & $\max(1,x-d+1)$ & $d\leftrightarrow 1-d$\\
+$x+2$ (Rogers--Ramanujan) & $\max(1,x-1)$ & heaps of dimers, fountains of coins\\
+$2x$ (Hickerson) & $\lfloor x/2\rfloor+1$ & compositions with $a_{i+1}>a_i/2$\\\bottomrule\end{tabular}\end{center}
+The centre of the line falls between partitions and distinct partitions. Nothing is self-dual, since $\s(x)\le x$ and $\sd(x)\le x$ cannot both hold.
+
+\begin{theorem}[Universal Euler product]\label{euler}
+If $\s$ is nondecreasing and $0<q<1$, there are real $\alpha_i,\beta_j\ge0$ with finite sums such that
+\[F_\s(z)=\prod_i(1+\alpha_iz)\Big/\prod_j(1-\beta_jz).\]
+If $\s(x)>x$ for all $x$ there is no denominator. If $\s(x)\le x$ for all $x$ there is no numerator.\end{theorem}
+\begin{proof}The ones in each row of $[\s(x)\le y]$ are right-justified and start further right as $x$ grows. In each row of $[\s(x)>y]$ they are left-justified and end further right. Such staircase matrices are totally nonnegative, and so are their positive diagonal scalings $K$ and $K^c$. Finite totally nonnegative matrices have real nonnegative eigenvalues, and truncations converge in trace norm, so the same holds for $K$ and $K^c$. Apply Theorem~\ref{det}. In the two special cases $K$, respectively $K^c$, is strictly triangular and its determinant is $1$.\end{proof}
+The Lean proof replaces total positivity by an elementary argument. Suppose first that $\s(x)>x$ on a finite alphabet $1,\dots,M$, so each $F_m$ is a polynomial in $z$. Fix $z$ with positive imaginary part. The cone $\{a+bz:a,b\ge0\}$ contains $z/u$ whenever it contains $u\ne0$. By (\ref{fe}) and descending induction on $i$, $F_i(z)\ne0$ and $F_i(z)/F_j(z)$ lies in the cone for $i\le j\le\s(i)$. So all zeros are real, and they are negative because the coefficients are nonnegative. In decreasing order the factors satisfy $\alpha_i\le q^{(i+1)/2}/(1-q)$ for $i\ge1$, whatever $M$ is, so a subsequence converges as $M\to\infty$. For general $\s$, $F_\s$ is the product of the generating functions for the letters with $\s(x)\le x$ and for those with $\s(x)>x$. Theorem~\ref{dual} turns the first into a denominator of the same kind.
+
+The formal statement is $F_\s(z)\prod_j(1-\beta_jz)=\prod_i(1+\alpha_iz)$ at every complex $z$ where $\sum_kc_k(q)z^k$ converges absolutely. That includes $|z|q<1-q$, and it is every $z$ if $\s(x)>x$ for all $x$.
+
+Euler's products are the cases $\s(x)=x$ ($\beta_j=q^j$) and $\s(x)=x+1$ ($\alpha_i=q^i$). For $\s(x)=x+2$ the $-1/\alpha_i$ are the zeros of Ramanujan's entire function, the subject of Andrews, \emph{Ramanujan's lost notebook VIII}.
+
+\begin{proposition}[The factors follow the greedy chain]If $\s$ is nondecreasing and $\s(x)>x$, then formally $F_\s(z)=\prod_{k\ge1}(1+zr_k(q))$ with $r_k\in\mathbb Z[[q]]$ and $r_k=q^{\s^{k-1}(1)}(1+O(q))$.\end{proposition}
+\begin{proof}The lightest admissible composition with $k$ parts is unique and has weight $S(1,k)$, so $c_k=q^{S(1,k)}(1+O(q))$. The exponents increase by $\s^{k-1}(1)$, which is strictly increasing. All slopes of the Newton polygon in $z$ are therefore distinct, with unit leading coefficients, and Hensel's lemma splits off one factor per slope.\end{proof}
+In Lean each factor is split off by solving for its root as the fixed point of a $q$-adic contraction. The formal statement is that the first $K$ factors give $F_\s(z)$ modulo $q^{\s^K(1)}$, for every $K$.
+So there is one Euler factor for each term of the chain $1,\s(1),\s^2(1),\dots$, the same chain that the succession rule writes. For Rogers--Ramanujan, $r_1=q(1+q+q^3-q^4+2q^5-3q^6+6q^7-\cdots)$, $r_2=q^3(1+q^2-q^3+3q^4-\cdots)$.
+
+\begin{proposition}[Closed form for affine $\s$]For $\s(x)=rx+d$ with $r\ge0$ and $[j]_r=1+r+\cdots+r^{j-1}$,
+\[F_m(z)=\sum_{k\ge0}\frac{z^k\,q^{S(m,k)}}{(1-q^{[1]_r})(1-q^{[2]_r})\cdots(1-q^{[k]_r})}.\]\end{proposition}
+\begin{proof}Put $a_1=m+b_1$ and $a_{i+1}=\s(a_i)+b_{i+1}$ with $b_i\ge0$. Then $b_i$ contributes $b_i[k-i+1]_r$ to the sum.\end{proof}
+Here $r=0$ gives compositions with parts at least $d$ after the first, $r=1$ gives Euler and Rogers--Ramanujan series, and $r\ge2$ gives Hickerson's partitions. At $d=0$, $z=1$, $m=1$ the series telescopes to $\prod_j(1-q^{[j]_r})^{-1}$, for $r\ge1$.
+
+Two further forms follow from (\ref{fe}). With $R_m=F_m/F_{m+1}$,
+\[R_m=1+\frac{zq^m}{R_{m+1}R_{m+2}\cdots R_{\s(m)-1}}\qquad(\s(m)>m),\]
+a branched continued fraction, which for $\s(x)=x+2$ is the Rogers--Ramanujan continued fraction. And if $\s(x)\ge x$ is nondecreasing, every fixed point $x$ contributes a free factor $(1-zq^x)^{-1}$ and cuts the remaining letters into independent blocks. This is why $x+[x\text{ even}]$ and $x+[x\text{ odd}]$ have immediate products while Rogers--Ramanujan does not.
+
+\section{Where the model sits}
+If $\s(x)\ge x$ the class is closed under deleting parts, so it is a partition ideal in Andrews's sense; if also $\s(x+M)=\s(x)+M$, it has the periodic structure of his linked partition ideals. The stronger statement is the following. If $\s$ is nondecreasing and $\s(x)>x$, then $x\prec y\iff\s(x)\le y$ is a \emph{natural unit interval order}, with Hessenberg function $h(x)=\s(x)-1$, and admissible compositions are its chains. Equivalently they are the stable sets of a unit interval graph with weight $zq^x$ at vertex $x$, or trivial heaps of segments $[x,\s(x)-1]$. Theorem~\ref{dual} then says that $\sd$-compositions count all heaps.
+
+\begin{corollary}[Positivity]Let $\s$ be nondecreasing with $\s(x)>x$, and let $\varphi$ be the ring map from symmetric functions to $\mathbb Z[[q]]$ with $\varphi(e_k)=c_k(q)$. Then $\varphi(s_\lambda)$, $\varphi(p_\lambda)$ and $\varphi(m_\lambda)$ have nonnegative integer coefficients for every $\lambda$.\end{corollary}
+\begin{proof}Replacing vertices by cliques preserves unit interval graphs, so multiplicities can be handled by such blow-ups. Then $s_\lambda$ follows from Gasharov's theorem for $(3+1)$-free posets. For $p_k$, Theorem~\ref{det} gives $\varphi(p_k)=\operatorname{tr}(K^c)^k$, a sum over closed walks. For $m_\lambda$, the expansion $\prod_jF_\s(y_j)=\sum_\lambda\varphi(m_\lambda)e_\lambda(y)$ has nonnegative coefficients by the Stanley--Stembridge conjecture, proved by Hikita (arXiv:2410.12758).\end{proof}
+In particular $c_k^2-c_{k-1}c_{k+1}$ has nonnegative coefficients in $q$. The $m_\lambda$ statement concerns the numbers $\alpha_i$ themselves. For instance, the monomial symmetric functions of the reciprocal zeros of Ramanujan's function are power series in $q$ with nonnegative integer coefficients, although the individual $r_k$ have mixed signs.
+
+\section{What the bijection says}
+\begin{theorem}[A tree on each class]\label{tree}Let $\s$ satisfy $\s(x)\le\s(x+1)+1$. Join each $b\ne\langle n\rangle$ to the $l$ with $\mathrm{fill}(l,j)=b$. This is a rooted tree on the admissible compositions of $n$ with root $\langle n\rangle$, in which $l$ has $\mu(l)$ children.\end{theorem}
+\begin{proof}By \texttt{fillEquiv} each $b\ne\langle n\rangle$ has one parent $l$. If $l\ne\langle n\rangle$ then $b$ is lexicographically larger than $l$, since a part $a$ becomes $a+1$. So iterating the parent map cannot cycle and ends at $\langle n\rangle$.\end{proof}
+Theorem 5.6, and its general form \texttt{sum\_written}, is therefore the statement that a tree has one edge fewer than it has vertices.
+
+\begin{theorem}[Terminal compositions are the leaves]\label{term}Let $T_\s(n)$ be the number of terminal compositions of $n$ (Definition 4.5 of the thesis) and write $x,y$ for the last two parts, with $x=0$ for $\langle n\rangle$. Then
+\[T_\s(n)=\#\{\text{leaves}\}=\#\{\text{admissible compositions of }n\text{ with }y\le\s(x+1)\}.\]
+If $\s(x)=rx+d$, then $T_\s(n)=C_\s(n)-C_\s(n-r-1)$ for $n>r+d$ (for all $n$ if $d=0$, with $C_\s(0)=1$).\end{theorem}
+\begin{proof}Each internal vertex has exactly one child with $j=1$. So the number of leaves is one more than the number of $b\ne\langle n\rangle$ with $j\ge2$. These are the $b$ with at least three parts and $b_{k-1}=\s(b_{k-2})$. Merging the last two parts of such a $b$ is a bijection onto the compositions with $k\ge2$ and $a_k\ge\s(a_{k-1})+\s(\s(a_{k-1}))$, the terminal ones other than $\langle n\rangle$. The rule inserts nothing exactly when $x+y<(x+1)+\s(x+1)$. For affine $\s$ the internal vertices have $y\ge\s(x)+r+1$, so subtract $r+1$ from $y$.\end{proof}
+The Lean version of the affine formula is for first part at least $m$: $T_\s(n,m)=C_\s(n,m)-C_\s(n-r-1,m)$ when $n\ge m+r+1$ and $n\ge m+\s(m)$. For $m=1$ and $d\ge1$ this is the range above. For $d=0$ it leaves out $n\le r+1$.
+This answers the question left open in Chapters 4 and 8 of how $T_\s$ relates to $C_\s$. The formula $p(n)-p(n-2)$ is the case $r=1$, and ``half of all compositions'' is $r=0$. The excess $\s(x+1)+1-\s(x)$ is constant only for affine $\s$, so in general the relation depends on the distribution of the second last part.
+
+As a generating function, let $W_a$ count admissible words ending in $a$ and $W_0=1$. The bijection is
+\[(1-q)(F_\s(1)-1)=q+\sum_{a\ge0}q^{-a}W_a\sum_{j\ge2}q^{S(a+1,j)} .\]
+For $\s(x)=x$ the inner sum is geometric and the identity collapses to Euler's $\sum_{k\ge0}q^{2k}/(q)_k=1/(q^2;q)_\infty$. So Theorem 5.6 is classical at the level of series, and the tree is the new part. For $\s(x)=x+d$ with $d\ge1$ the inner sums are partial theta functions.
+
+\section{Growth, and a test for product identities}
+\begin{observation}[Heuristic]Let $\s(x)=x+g(x)$ with $g\ge1$ of period $M$. Let $R_i(u)$ be the $M$-periodic solution of $R_i=1+u/(R_{i+1}\cdots R_{i+g(i)-1})$. Then
+\[\log C_\s(n)\sim2\sqrt{cn},\qquad c=\int_0^1\frac1M\sum_{i=1}^M\log R_i(u)\,\frac{du}u .\]
+If $F_\s(1)=\prod(1-q^n)^{-e_n}$ with $e_n$ periodic, then $6c/\pi^2$ is the mean of $e_n$, so it is rational.\end{observation}
+For constant $g=d$ this is Haldane's exclusion statistics with parameter $d$, as in Comtet, Majumdar and Ouvry (arXiv:0705.2640). The rationality test is necessary, not sufficient. I computed $6c/\pi^2$ for 189 classes (up to rotation, $M\le6$, $1\le d\le7$). Exactly eight were rational with denominator at most $120$ to within $10^{-12}$:
+\begin{center}\begin{tabular}{lll}\toprule Gap & $6c/\pi^2$ & Theorem\\\midrule
+$1$;\ $2$ & $1/2$;\ $2/5$ & Euler; Rogers--Ramanujan\\
+$2+[\text{even}]$, $2+[\text{odd}]$ & $3/8$ & G\"ollnitz--Gordon; little G\"ollnitz\\
+$3+[3\mid x]$ & $1/3$ & Schur\\
+$6+[\text{even}]$ & $1/4$ & Alladi\\
+$6+[x\equiv0,1,3]$ & $1/4$ & G\"ollnitz\\
+$6+[x\equiv0,3,5]$ & $1/4$ & Alladi--Andrews dual of G\"ollnitz\\
+$6+[x\equiv0,1,5]$ & $1/4$ & see below\\\bottomrule\end{tabular}\end{center}
+(One rotation class covers both gaps in the second row.) The last two are not in the table of Chapter 3. Both need one change to $\s$ at a single small part:
+\begin{itemize}
+\item $\s(x)=x+6+[x\equiv0,3,5\ (6)]$ but $\s(1)=6$: $C_\s(n)$ counts partitions into distinct parts $\equiv1,2,4\pmod 6$. This is Theorem A of Alladi and Andrews, where ``$6+1$ may appear''. Here $\s$ is nondecreasing, so every algorithm in the thesis applies.
+\item $\s(x)=x+6+[x\equiv0,1,5\ (6)]$ but $\s(2)=7$: $C_\s(n,2)$ counts partitions into distinct parts $\equiv2,3,4\pmod6$. I checked this to $n=400$ and did not prove it. It is probably the identity of Coelho, Kim and Russell (Ramanujan J.\ 55, 2021), whose statement I could not read.
+\end{itemize}
+A separate search of 5520 cases ($d\le4$) for periodic products at $z=\pm1$ found no identities beyond the classical ones and the free cases $\s(x)\in\{x,x+1\}$.
+
+When $\s(x)\le x$ the growth is exponential. By Theorem~\ref{dual} its rate is $1/q_0$, where $q_0$ is the least positive zero of $F_{\sd}(-1;q)$. For $a_{i+1}\ge a_i-1$ this is a zero of $\sum(-1)^kq^{k^2}/(q)_k$, and the rate is $1.7356628\ldots$
+
+\section{Status and questions}\label{status}
+\textbf{Proved in Lean:} the results in the table. The code is in \texttt{extensions/} on pull request 12 of the thesis repository (commit \texttt{210fdb9}). It builds with no \texttt{sorry}, and an audit finds only Lean's three standard axioms.
+\begin{center}\small\begin{tabular}{ll}\toprule Result & Lean name\\\midrule
+Functional equation (\ref{fe}); $C_\s(n,m)$ as a coefficient & \texttt{gf\_step}, \texttt{C\_eq\_sum\_count}\\
+Theorem \ref{det}, modulo $q^{M+1}$ & \texttt{det\_mul\_gf}\\
+Theorem \ref{dual}; $\s^{**}=\s$ & \texttt{gf\_mul\_dual}, \texttt{dual\_dual}\\
+Theorem \ref{euler} & \texttt{euler\_product\_count}\\
+\quad no denominator; no numerator & \texttt{euler\_product\_of\_lt}, \texttt{euler\_product\_of\_le}\\
+\quad real zeros on a finite alphabet & \texttt{aeval\_poly\_ne\_zero}\\
+Factors along the greedy chain & \texttt{formal\_product}\\
+Closed form for affine $\s$; the product at $d=0$ & \texttt{affine\_coeff}, \texttt{hickerson\_product}\\
+Continued fraction & \texttt{ratio\_mul\_prod}\\
+Factorisation at a fixed point & \texttt{gf\_fixed}\\
+Theorem \ref{tree} & \texttt{graph\_isTree}, \texttt{card\_children}\\
+Theorem \ref{term} & \texttt{T\_eq\_leaves}, \texttt{T\_eq\_card\_last\_two}, \texttt{T\_affine}\\
+The bijection as a generating function & \texttt{successor\_identity}\\\bottomrule\end{tabular}\end{center}
+\textbf{Not formalised:} the infinite determinants in Theorem~\ref{det}, and the remarks between the theorems, including the comparison with partition ideals and unit interval orders. \textbf{Relies on cited theorems:} the positivity corollary. \textbf{Heuristic:} the growth formula. \textbf{Numerical only:} the $2,3,4$ identity and the searches for product identities.
+
+I searched for, and did not find, earlier statements of the $\sd$ involution, Theorem~\ref{euler} for general $\s$, Theorem~\ref{tree} or Theorem~\ref{term}. That was a short web search, not a literature review. The ingredients of the first two are standard.
+\begin{enumerate}
+\item Is there a combinatorial interpretation of $\varphi(m_\lambda)$ for Rogers--Ramanujan partitions?
+\item Does the dual class of a Rogers--Ramanujan type identity have a natural congruence-side meaning?
+\item Can $\s$ with rational $6c/\pi^2$ be classified? The algebraic condition on $R_i(1)$ is of dilogarithm type.
+\end{enumerate}
+\end{document}
